@@ -1,0 +1,8 @@
+{
+  "name": "gannan-navel-orange-site",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node 发射器/server.js"
+  }
+}

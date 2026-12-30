@@ -1,0 +1,5 @@
+璧ｅ崡鑴愭缃戠珯
+鏈満缃戝潃锛歨ttp://127.0.0.1:8080/
+鎵嬫満缃戝潃锛歨ttp://192.168.10.130:8080/
+
+Phone and computer must use the same Wi-Fi.

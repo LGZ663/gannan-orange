@@ -1,0 +1,3696 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="赣南脐橙产地直发商城，以浮世绘与数字版画视觉呈现果形、风味、山地和品牌故事。">
+    <meta name="theme-color" content="#1a3b70">
+    <meta property="og:title" content="赣南脐橙 · 浮世绘风物">
+    <meta property="og:description" content="山地佳果、数字浮世绘与赣南风物的一次沉浸式购物体验。">
+    <title>赣南脐橙 · 浮世绘风物｜产地甄选</title>
+    <link rel="preload" as="image" href="图片/R-C.jpg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "赣南脐橙浮世绘甄选",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"赣南脐橙精选大果"},
+        {"@type":"ListItem","position":2,"name":"赣南脐橙特级礼盒"},
+        {"@type":"ListItem","position":3,"name":"赣南脐橙家庭实惠装"},
+        {"@type":"ListItem","position":4,"name":"赣南脐橙尊享礼袋"}
+      ]
+    }
+    </script>
+    <style>
+        /* ===== 色彩系统：橙黄 + 赭石 + 浅青浮世绘经典配色 ===== */
+        :root {
+            --paper: #f5efe1;       /* 和纸底色 */
+            --indigo: #1a3b70;      /* 浮世绘藏青 */
+            --cyan: #38a8b0;        /* 浅青 */
+            --orange: #e67c2e;      /* 橙黄主色 */
+            --gold: #d4a048;        /* 赭石金 */
+            --rust: #a0522d;        /* 赭石 */
+            --dark: #2a1f14;        /* 木刻深褐 */
+            --cream: #faf6ed;       /* 留白 */
+            --shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--paper);
+            background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+            font-family: "SimSun", "Songti SC", serif;
+            color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== 顶部导航 — 网易云风格 ===== */
+        .topbar {
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            height: 60px;
+            background: var(--dark);
+            color: var(--cream);
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+            transition: background 0.35s, box-shadow 0.35s, opacity 0.35s;
+        }
+        .topbar.scrolled {
+            background: rgba(42,31,20,0.78);
+            box-shadow: 0 8px 28px rgba(0,0,0,0.14);
+            backdrop-filter: blur(14px) saturate(0.88);
+        }
+        .topbar.scrolled .logo,
+        .topbar.scrolled nav,
+        .topbar.scrolled .search-box,
+        .topbar.scrolled .top-actions {
+            opacity: 0.72;
+            transition: opacity 0.35s;
+        }
+        .topbar::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--orange), var(--cyan));
+            transform: scaleX(var(--scroll-progress, 0));
+            transform-origin: left;
+            transition: transform .12s linear;
+        }
+        :focus-visible {
+            outline: 3px solid #66f2ff;
+            outline-offset: 3px;
+        }
+        [hidden] { display: none !important; }
+        .topbar .logo {
+            font-size: 20px;
+            letter-spacing: 4px;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+            margin-right: 32px;
+        }
+        .topbar .logo .dot {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: var(--orange);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: var(--cream);
+            box-shadow: 0 0 12px rgba(230,124,46,0.5);
+        }
+        .topbar nav {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .topbar nav a {
+            color: #bbb;
+            text-decoration: none;
+            padding: 0 16px;
+            font-size: 14px;
+            height: 60px;
+            line-height: 60px;
+            transition: color 0.25s, background 0.25s;
+            position: relative;
+        }
+        .topbar nav a:hover { color: var(--cream); background: rgba(255,255,255,0.06); }
+        .topbar nav a.active { color: var(--cream); }
+        .topbar nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 16px; right: 16px;
+            height: 2px;
+            background: var(--orange);
+        }
+        .topbar nav .atlas-nav {
+            border: 0;
+            background: transparent;
+            color: #bbb;
+            height: 60px;
+            padding: 0 16px;
+            font: inherit;
+            cursor: pointer;
+        }
+        .topbar nav .atlas-nav:hover { color: var(--cream); background: rgba(255,255,255,0.06); }
+
+        /* 搜索框 */
+        .search-box {
+            flex: 1;
+            max-width: 360px;
+            margin: 0 24px;
+            position: relative;
+        }
+        .search-box input {
+            width: 100%;
+            height: 34px;
+            border: none;
+            border-radius: 17px;
+            background: rgba(255,255,255,0.1);
+            color: var(--cream);
+            font-size: 13px;
+            padding: 0 16px 0 38px;
+            outline: none;
+            transition: background 0.25s;
+            font-family: inherit;
+        }
+        .search-box input::placeholder { color: #888; }
+        .search-box input:focus { background: rgba(255,255,255,0.15); }
+        .search-box .search-icon {
+            position: absolute;
+            left: 12px; top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            font-size: 16px;
+        }
+
+        /* 顶部右侧操作区 */
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-left: auto;
+        }
+        .topbar nav a.active { color: var(--cream); }
+
+        .search-empty {
+            display: none;
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 48px 20px;
+            color: #777;
+            background: rgba(250,246,237,0.7);
+            border: 1px dashed var(--gold);
+            border-radius: 8px;
+        }
+        .search-empty.show { display: block; }
+
+        .checkout-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 450;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(0,0,0,0.6);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        .checkout-overlay.open { opacity: 1; visibility: visible; }
+        .checkout-box {
+            position: relative;
+            width: min(520px, 100%);
+            max-height: 90vh;
+            overflow-y: auto;
+            background: var(--cream);
+            border-radius: 8px;
+            padding: 28px;
+            transform: translateY(20px);
+            transition: transform 0.3s;
+            box-shadow: 0 24px 64px rgba(0,0,0,0.3);
+        }
+        .checkout-overlay.open .checkout-box { transform: translateY(0); }
+        .checkout-box h3 {
+            margin-bottom: 18px;
+            color: var(--indigo);
+            font-size: 22px;
+            letter-spacing: 4px;
+        }
+        .checkout-close {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            border: none;
+            background: transparent;
+            color: #777;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .checkout-summary {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            padding: 12px 14px;
+            background: var(--paper);
+            border-left: 3px solid var(--orange);
+        }
+        .checkout-summary strong { color: var(--orange); font-size: 20px; }
+        .checkout-form { display: grid; gap: 14px; }
+        .checkout-form label {
+            display: grid;
+            gap: 6px;
+            color: #555;
+            font-size: 14px;
+        }
+        .checkout-form input,
+        .checkout-form textarea {
+            width: 100%;
+            border: 1px solid #d8cfbd;
+            border-radius: 4px;
+            background: #fff;
+            padding: 10px 12px;
+            color: var(--dark);
+            font: inherit;
+            outline: none;
+        }
+        .checkout-form input:focus,
+        .checkout-form textarea:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 3px rgba(56,168,176,0.12);
+        }
+        .checkout-form textarea { min-height: 72px; resize: vertical; }
+
+        /* ===== 购物车按钮 ===== */
+        .cart-btn {
+            position: relative;
+            background: transparent;
+            color: var(--cream);
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 6px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            transition: all 0.25s;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .cart-btn:hover { background: var(--orange); border-color: var(--orange); }
+        .cart-badge {
+            position: absolute;
+            top: -4px; right: -4px;
+            background: #e74c3c;
+            color: #fff;
+            font-size: 11px;
+            min-width: 18px; height: 18px;
+            padding: 0 4px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            line-height: 1;
+        }
+        .cart-badge.bump { animation: bump 0.4s ease; }
+        @keyframes bump {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.5); }
+            100% { transform: scale(1); }
+        }
+
+        /* ===== 浮世绘纹样边框 ===== */
+        .wave-border {
+            width: 100%;
+            height: 24px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--indigo) 0, var(--indigo) 8px,
+                var(--cyan) 8px, var(--cyan) 16px,
+                var(--cream) 16px, var(--cream) 20px,
+                var(--gold) 20px, var(--gold) 24px
+            );
+        }
+
+        /* ===== Banner 大图 16:9 ===== */
+        .banner {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: var(--indigo);
+        }
+        .banner img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: contrast(1.08) saturate(1.12);
+            transform: scale(1.02);
+            transition: transform 6s ease-out;
+        }
+        .banner.scrolled img { transform: scale(1.12); }
+        .banner-overlay {
+            position: absolute; inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(26,59,112,0.3) 0%, rgba(26,59,112,0.08) 40%, rgba(26,59,112,0.5) 100%);
+            text-align: center;
+            padding: 20px;
+        }
+        .banner-overlay h1 {
+            font-size: clamp(32px, 5vw, 56px);
+            color: var(--cream);
+            letter-spacing: 10px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+            margin-bottom: 12px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s 0.3s forwards;
+        }
+        .banner-overlay .tagline {
+            font-size: clamp(14px, 2vw, 20px);
+            color: var(--gold);
+            letter-spacing: 6px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s 0.6s forwards;
+        }
+        .banner-overlay .scroll-hint {
+            position: absolute;
+            bottom: 24px;
+            color: var(--cream);
+            font-size: 13px;
+            letter-spacing: 3px;
+            opacity: 0.7;
+            animation: bounce 2s infinite;
+        }
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+        @keyframes bounce {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+
+        /* ===== 赛博浮世绘开场 ===== */
+        body.opening-lock { overflow: hidden; }
+        .cyber-opening {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 78% 25%, rgba(230,124,46,0.16), transparent 18%),
+                radial-gradient(circle at 18% 72%, rgba(56,168,176,0.12), transparent 20%),
+                var(--paper);
+            color: var(--indigo);
+            transition: clip-path 1.1s cubic-bezier(.77,0,.18,1), opacity 0.55s ease 0.55s;
+            clip-path: inset(0 0 0 0);
+        }
+        .cyber-opening.is-leaving {
+            clip-path: inset(0 0 100% 0);
+            opacity: 0;
+            pointer-events: none;
+            filter: saturate(2) contrast(1.35);
+        }
+        .cyber-opening::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                url("data:image/svg+xml,%3Csvg width='220' height='85' viewBox='0 0 220 85' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%231a3b70' stroke-opacity='.12' stroke-width='3'%3E%3Cpath d='M-30 58 C20 12 78 88 130 38 C182 -12 220 72 260 28'/%3E%3Cpath d='M-30 68 C20 22 78 98 130 48 C182 -2 220 82 260 38'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 220px 85px;
+            transform: none;
+            mask-image: linear-gradient(to bottom, transparent 8%, #000 70%, transparent 100%);
+            opacity: 0.7;
+        }
+        .cyber-opening::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent 0,
+                transparent 4px,
+                rgba(42,31,20,0.06) 5px
+            );
+            mix-blend-mode: multiply;
+            pointer-events: none;
+        }
+        .opening-sun {
+            position: absolute;
+            width: clamp(180px, 26vw, 390px);
+            aspect-ratio: 1;
+            top: 9%;
+            right: 12%;
+            border-radius: 50%;
+            background:
+                repeating-linear-gradient(to bottom,
+                    #d4a048 0 14px,
+                    #e67c2e 15px 24px,
+                    #a0522d 25px 29px);
+            box-shadow:
+                0 0 0 12px rgba(245,239,225,0.42),
+                0 0 42px rgba(230,124,46,0.34);
+            opacity: 0;
+            transform: scale(0.65);
+            animation: sunReveal 1.4s 0.25s cubic-bezier(.16,1,.3,1) forwards;
+        }
+        @keyframes sunReveal {
+            to { opacity: 0.9; transform: scale(1); }
+        }
+        .opening-copy {
+            position: absolute;
+            z-index: 5;
+            left: clamp(24px, 8vw, 120px);
+            top: 50%;
+            transform: translateY(-58%);
+            text-align: left;
+        }
+        .opening-copy::before {
+            content: "24";
+            position: absolute;
+            left: clamp(-90px, -5vw, -42px);
+            top: -58%;
+            z-index: -1;
+            font: 900 clamp(180px, 25vw, 360px)/0.8 "Arial Black", sans-serif;
+            color: transparent;
+            -webkit-text-stroke: 2px rgba(102, 242, 255, 0.12);
+            transform: rotate(-8deg);
+            letter-spacing: -0.12em;
+        }
+        .opening-kicker {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            color: var(--rust);
+            font: 700 clamp(11px, 1.4vw, 15px)/1.2 "Microsoft YaHei", sans-serif;
+            letter-spacing: 0.42em;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: copyReveal 0.8s 1.05s forwards;
+        }
+        .opening-kicker::before {
+            content: "";
+            width: 38px;
+            height: 2px;
+            background: var(--indigo);
+            box-shadow: none;
+        }
+        .opening-title {
+            margin: 0;
+            position: relative;
+            display: grid;
+            width: max-content;
+            font-size: clamp(54px, 8.8vw, 128px);
+            line-height: 0.76;
+            letter-spacing: 0.02em;
+            color: var(--cream);
+            text-shadow:
+                5px 5px 0 var(--rust),
+                -4px -3px 0 var(--indigo),
+                0 12px 34px rgba(42,31,20,0.28);
+            opacity: 0;
+            transform: translateX(-38px);
+            animation: titleGlitch 1.25s 0.62s cubic-bezier(.16,1,.3,1) forwards;
+        }
+        .opening-title .title-top {
+            display: block;
+            margin-left: 0.72em;
+            color: var(--indigo);
+            font-size: 0.34em;
+            line-height: 1.15;
+            letter-spacing: 0.48em;
+            text-shadow: 2px 2px 0 rgba(56,168,176,0.25);
+            transform: rotate(-3deg);
+        }
+        .opening-title .title-main {
+            display: block;
+            position: relative;
+            margin: 0.08em 0 0.14em;
+            font-style: normal;
+            font-family: "Microsoft JhengHei", "SimHei", sans-serif;
+            font-weight: 900;
+            letter-spacing: 0.01em;
+            -webkit-text-stroke: 2px var(--indigo);
+            color: rgba(250,246,237,0.16);
+            text-shadow:
+                9px 9px 0 var(--rust),
+                -7px -5px 0 var(--cyan),
+                18px 18px 0 rgba(26,59,112,0.72);
+        }
+        .opening-title .title-main::after {
+            content: "脐橙";
+            position: absolute;
+            left: 0.42em;
+            top: 0.38em;
+            z-index: -1;
+            color: var(--orange);
+            -webkit-text-stroke: 0;
+            text-shadow: 4px 4px 0 rgba(160,82,45,0.24);
+            clip-path: polygon(0 48%, 100% 48%, 100% 100%, 0 100%);
+        }
+        .opening-title .title-sub {
+            display: block;
+            width: max-content;
+            margin: 0 0 0 auto;
+            padding: 5px 12px 4px 18px;
+            color: var(--cream);
+            background: var(--indigo);
+            border-right: 8px solid var(--orange);
+            font: 800 clamp(12px, 1.5vw, 20px)/1 "Microsoft YaHei", sans-serif;
+            letter-spacing: 0.44em;
+            text-shadow: none;
+            transform: skewX(-8deg) rotate(1deg);
+        }
+        @keyframes titleGlitch {
+            0% { opacity: 0; transform: translateX(-38px) skewX(-8deg); filter: blur(8px); }
+            68% { opacity: 1; transform: translateX(5px) skewX(2deg); filter: blur(0); }
+            82% { transform: translateX(-3px) skewX(-1deg); }
+            100% { opacity: 1; transform: translateX(0) skewX(0); }
+        }
+        @keyframes copyReveal {
+            to { opacity: 1; }
+        }
+        .opening-waves {
+            position: absolute;
+            z-index: 3;
+            left: -5%;
+            bottom: -4%;
+            width: 110%;
+            height: 68%;
+            filter:
+                sepia(0.18)
+                saturate(0.82)
+                contrast(1.08)
+                drop-shadow(0 -12px 24px rgba(26,59,112,0.16));
+        }
+        .opening-waves .wave-back {
+            animation: waveDrift 5.2s linear infinite alternate;
+            transform-origin: center bottom;
+        }
+        .opening-waves .wave-mid {
+            animation: waveDrift 3.8s -1s linear infinite alternate-reverse;
+        }
+        .opening-waves .wave-front {
+            animation: waveLift 2.6s ease-in-out infinite alternate;
+        }
+        @keyframes waveDrift {
+            from { transform: translateX(-18px) scaleY(0.96); }
+            to { transform: translateX(18px) scaleY(1.04); }
+        }
+        @keyframes waveLift {
+            from { transform: translateY(8px); }
+            to { transform: translateY(-8px); }
+        }
+        .opening-kanji {
+            position: absolute;
+            z-index: 6;
+            right: 5.5%;
+            bottom: 8%;
+            writing-mode: vertical-rl;
+            color: rgba(160,82,45,0.78);
+            font-size: clamp(18px, 2.2vw, 32px);
+            letter-spacing: 0.5em;
+            border-right: 2px solid var(--indigo);
+            padding-right: 10px;
+            text-shadow: 2px 2px 0 rgba(212,160,72,0.22);
+        }
+        .opening-progress {
+            position: absolute;
+            z-index: 8;
+            left: clamp(24px, 8vw, 120px);
+            bottom: 7%;
+            width: min(290px, 38vw);
+            height: 2px;
+            background: rgba(255,255,255,0.16);
+            overflow: hidden;
+        }
+        .opening-progress::after {
+            content: "";
+            display: block;
+            height: 100%;
+            background: linear-gradient(90deg, var(--indigo), var(--cyan), var(--orange));
+            box-shadow: none;
+            transform-origin: left;
+            animation: openingLoad 4.3s 0.15s linear forwards;
+        }
+        @keyframes openingLoad {
+            from { transform: scaleX(0); }
+            to { transform: scaleX(1); }
+        }
+        .opening-skip {
+            position: absolute;
+            z-index: 10;
+            right: clamp(18px, 3vw, 44px);
+            top: clamp(18px, 3vw, 44px);
+            border: 2px solid var(--indigo);
+            background: rgba(250,246,237,0.82);
+            color: var(--indigo);
+            min-height: 38px;
+            padding: 0 16px;
+            font: 700 12px "Microsoft YaHei", sans-serif;
+            letter-spacing: 0.18em;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: 0.25s;
+        }
+        .opening-skip:hover {
+            background: var(--indigo);
+            color: var(--cream);
+            box-shadow: 5px 5px 0 rgba(230,124,46,0.28);
+        }
+
+        /* ===== 日式浮世绘开场主构图 ===== */
+        .japan-opening-scene {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            filter: saturate(0.88) contrast(1.04);
+            animation: japanSceneReveal 1.8s cubic-bezier(.16,1,.3,1) both;
+        }
+        .japan-opening-scene circle:first-of-type {
+            transform-origin: 1180px 225px;
+            animation: japanSun 2.4s cubic-bezier(.16,1,.3,1) 0.2s both;
+        }
+        .japan-copy {
+            position: absolute;
+            z-index: 8;
+            left: clamp(28px, 8vw, 120px);
+            top: 44%;
+            transform: translateY(-50%);
+            color: var(--indigo);
+            text-align: left;
+        }
+        .japan-kicker {
+            display: inline-block;
+            margin-bottom: 14px;
+            padding: 7px 12px 6px;
+            border: 2px solid var(--indigo);
+            background: rgba(243,234,211,0.82);
+            color: var(--rust);
+            font: 800 12px "Microsoft YaHei", sans-serif;
+            letter-spacing: 0.28em;
+            animation: japanTextReveal 0.8s 0.8s both;
+        }
+        .japan-copy h2 {
+            margin: 0;
+            width: max-content;
+            line-height: 0.82;
+            font-family: "Microsoft JhengHei", "SimHei", sans-serif;
+            animation: japanTitleReveal 1.2s 0.5s cubic-bezier(.16,1,.3,1) both;
+        }
+        .japan-copy h2 span,
+        .japan-copy h2 strong {
+            display: block;
+        }
+        .japan-copy h2 span {
+            margin-left: 0.58em;
+            color: var(--indigo);
+            font-size: clamp(30px, 4vw, 58px);
+            letter-spacing: 0.28em;
+        }
+        .japan-copy h2 strong {
+            position: relative;
+            color: var(--cream);
+            font-size: clamp(76px, 12vw, 174px);
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            -webkit-text-stroke: 3px var(--indigo);
+            text-shadow:
+                10px 10px 0 #c94b37,
+                18px 18px 0 rgba(26,59,112,0.16);
+        }
+        .japan-copy p {
+            margin: 18px 0 0 0.4em;
+            color: var(--indigo);
+            font: 800 12px "Microsoft YaHei", sans-serif;
+            letter-spacing: 0.32em;
+            animation: japanTextReveal 0.8s 1.25s both;
+        }
+        .japan-seal {
+            position: absolute;
+            z-index: 9;
+            right: clamp(28px, 7vw, 105px);
+            bottom: clamp(70px, 12vh, 130px);
+            width: clamp(66px, 7vw, 96px);
+            aspect-ratio: 1;
+            display: grid;
+            place-items: center;
+            border: 7px double #fff7e8;
+            border-radius: 50%;
+            background: #c94b37;
+            color: #fff7e8;
+            text-align: center;
+            font: 900 clamp(18px, 2vw, 28px)/0.9 "Microsoft YaHei", sans-serif;
+            letter-spacing: 0.12em;
+            box-shadow: 8px 8px 0 rgba(26,59,112,0.18);
+            transform: rotate(8deg);
+            animation: japanSeal 1.2s 1.05s cubic-bezier(.16,1,.3,1) both;
+        }
+        .japan-vertical {
+            position: absolute;
+            z-index: 9;
+            left: clamp(16px, 2vw, 32px);
+            top: 18%;
+            writing-mode: vertical-rl;
+            color: var(--indigo);
+            border-right: 2px solid #c94b37;
+            padding-right: 8px;
+            font: 800 14px "Microsoft YaHei", sans-serif;
+            letter-spacing: 0.38em;
+            animation: japanTextReveal 0.8s 1.15s both;
+        }
+        .japan-opening-scene ~ .opening-sun,
+        .opening-speedlines,
+        .opening-flash,
+        .opening-shockwave,
+        .opening-slice,
+        .opening-particles,
+        .opening-waves,
+        .opening-kanji,
+        .opening-copy {
+            display: none !important;
+        }
+        .opening-progress {
+            left: clamp(28px, 8vw, 120px);
+            bottom: 6%;
+            width: min(330px, 42vw);
+            height: 3px;
+            background: rgba(26,59,112,0.16);
+        }
+        .opening-progress::after {
+            background: linear-gradient(90deg, var(--indigo), #c94b37, var(--gold));
+        }
+        .opening-skip {
+            border: 2px solid var(--indigo);
+            background: rgba(243,234,211,0.9);
+            color: var(--indigo);
+            border-radius: 0;
+        }
+        @keyframes japanSceneReveal {
+            from { opacity: 0; transform: scale(1.06); filter: saturate(0.4) contrast(0.9); }
+            to { opacity: 1; transform: scale(1); filter: saturate(0.88) contrast(1.04); }
+        }
+        @keyframes japanSun {
+            from { transform: scale(0.72); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        @keyframes japanTitleReveal {
+            from { opacity: 0; transform: translateX(-44px) skewX(-5deg); filter: blur(8px); }
+            70% { opacity: 1; transform: translateX(8px) skewX(1deg); filter: blur(0); }
+            to { opacity: 1; transform: translateX(0) skewX(0); }
+        }
+        @keyframes japanTextReveal {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes japanSeal {
+            from { opacity: 0; transform: rotate(-18deg) scale(0.4); }
+            70% { opacity: 1; transform: rotate(12deg) scale(1.08); }
+            to { opacity: 1; transform: rotate(8deg) scale(1); }
+        }
+        .opening-flash {
+            position: absolute;
+            z-index: 20;
+            left: 50%;
+            top: 50%;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow:
+                0 0 30px 18px #faf6ed,
+                0 0 90px 48px #e67c2e,
+                0 0 180px 90px rgba(26,59,112,0.42);
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0);
+            animation: impactFlash 1.25s 1.55s cubic-bezier(.16,1,.3,1) forwards;
+            pointer-events: none;
+        }
+        .opening-shockwave {
+            position: absolute;
+            z-index: 4;
+            left: 50%;
+            top: 50%;
+            width: 18vw;
+            aspect-ratio: 1;
+            border: 5px solid var(--indigo);
+            border-radius: 50%;
+            box-shadow:
+                0 0 24px rgba(26,59,112,0.32),
+                inset 0 0 24px rgba(230,124,46,0.22);
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0);
+            animation: shockwave 1.5s 1.55s cubic-bezier(.16,1,.3,1) forwards;
+            pointer-events: none;
+        }
+        .opening-speedlines {
+            position: absolute;
+            z-index: 2;
+            inset: -20%;
+            opacity: 0;
+            background:
+                repeating-conic-gradient(from 0deg at 50% 50%,
+                    transparent 0deg 4deg,
+                    rgba(26, 59, 112, 0.22) 4.2deg 4.7deg,
+                    transparent 5deg 9deg);
+            mask-image: radial-gradient(circle, transparent 0 8%, #000 32%, transparent 72%);
+            animation: speedBurst 1.8s 1.42s cubic-bezier(.16,1,.3,1) forwards;
+            pointer-events: none;
+        }
+        .opening-particles {
+            position: absolute;
+            z-index: 7;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.34;
+            filter: sepia(0.35) saturate(0.78);
+        }
+        .opening-slice {
+            position: absolute;
+            z-index: 9;
+            left: -15%;
+            top: 49%;
+            width: 130%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent 5%, var(--indigo) 30%, var(--cream) 50%, var(--orange) 72%, transparent 95%);
+            box-shadow: 0 0 18px rgba(26,59,112,0.22);
+            opacity: 0;
+            transform: rotate(-4deg) scaleX(0);
+            animation: titleSlice 0.9s 1.42s cubic-bezier(.16,1,.3,1) forwards;
+            pointer-events: none;
+        }
+        .opening-title::before,
+        .opening-title::after {
+            content: attr(data-text);
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .opening-title::before {
+            color: var(--cyan);
+            text-shadow: -8px 0 var(--cyan);
+            animation: rgbSplitCyan 1.1s 1.35s steps(2, end) forwards;
+            clip-path: polygon(0 18%, 100% 18%, 100% 42%, 0 42%);
+        }
+        .opening-title::after {
+            color: var(--rust);
+            text-shadow: 8px 0 var(--rust);
+            animation: rgbSplitPink 1.1s 1.35s steps(2, end) forwards;
+            clip-path: polygon(0 58%, 100% 58%, 100% 82%, 0 82%);
+        }
+        @keyframes impactFlash {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0); }
+            8% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            26% { opacity: 0.95; transform: translate(-50%, -50%) scale(8); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(18); }
+        }
+        @keyframes shockwave {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0) rotate(0); }
+            12% { opacity: 1; }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(9) rotate(18deg); }
+        }
+        @keyframes speedBurst {
+            0% { opacity: 0; transform: scale(0.2) rotate(-8deg); }
+            18% { opacity: 0.9; }
+            100% { opacity: 0; transform: scale(1.8) rotate(4deg); }
+        }
+        @keyframes titleSlice {
+            0% { opacity: 0; transform: rotate(-4deg) scaleX(0); }
+            16% { opacity: 1; }
+            45% { opacity: 1; transform: rotate(-4deg) scaleX(1); }
+            100% { opacity: 0; transform: translateX(20%) rotate(-4deg) scaleX(1); }
+        }
+        @keyframes titleImpact {
+            0% { opacity: 0; transform: scale(3.2) skewX(-16deg); filter: blur(16px); }
+            38% { opacity: 1; transform: scale(0.82) skewX(8deg); filter: blur(0); }
+            58% { transform: scale(1.12) skewX(-3deg); }
+            72% { transform: scale(0.96) skewX(1deg); }
+            100% { opacity: 1; transform: scale(1) skewX(0); }
+        }
+        @keyframes rgbSplitCyan {
+            0%, 100% { opacity: 0; transform: translateX(0); }
+            10%, 45% { opacity: 0.9; transform: translateX(-20px); }
+            65% { opacity: 0.75; transform: translateX(9px); }
+            85% { opacity: 0; }
+        }
+        @keyframes rgbSplitPink {
+            0%, 100% { opacity: 0; transform: translateX(0); }
+            15%, 50% { opacity: 0.9; transform: translateX(24px); }
+            70% { opacity: 0.75; transform: translateX(-8px); }
+            88% { opacity: 0; }
+        }
+
+        /* ===== 海浪 SVG 分隔 ===== */
+        .wave-sep {
+            width: 100%; height: 80px;
+            display: block;
+            margin: -2px 0;
+        }
+
+        /* ===== 卖点特色卡片 ===== */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 24px;
+            padding: 60px 0;
+        }
+        .feature-card {
+            background: var(--cream);
+            border: 2px solid var(--gold);
+            border-radius: 4px;
+            padding: 32px 24px;
+            text-align: center;
+            position: relative;
+            min-width: 0;
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.35s, box-shadow 0.35s;
+            cursor: pointer;
+        }
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 32px rgba(26,59,112,0.18);
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 6px; left: 6px; right: 6px; bottom: 6px;
+            border: 1px solid var(--cyan);
+            border-radius: 2px;
+            pointer-events: none;
+        }
+        .feature-icon {
+            width: 56px; height: 56px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            background: var(--orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--cream);
+            box-shadow: 0 4px 12px rgba(230,124,46,0.35);
+        }
+        .feature-card h3 {
+            color: var(--indigo);
+            font-size: 20px;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+        .feature-card p { color: #555; font-size: 15px; }
+
+        /* ===== 卖点详情页 ===== */
+        .feature-detail {
+            position: fixed;
+            inset: 0;
+            z-index: 800;
+            visibility: hidden;
+            pointer-events: none;
+            background: var(--paper);
+            clip-path: circle(0 at var(--reveal-x, 50%) var(--reveal-y, 50%));
+            transition: clip-path .78s cubic-bezier(.77,0,.18,1), visibility .78s;
+            overflow-y: auto;
+        }
+        .feature-detail.open {
+            visibility: visible;
+            pointer-events: auto;
+            clip-path: circle(150vmax at var(--reveal-x, 50%) var(--reveal-y, 50%));
+        }
+        .feature-detail.closing {
+            clip-path: circle(0 at var(--reveal-x, 50%) var(--reveal-y, 50%));
+        }
+        .feature-detail-shell {
+            min-height: 100vh;
+            display: grid;
+            grid-template-rows: auto 1fr;
+        }
+        .feature-detail-header {
+            height: 86px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 0 clamp(18px,4vw,56px);
+            border-bottom: 1px solid rgba(26,59,112,.16);
+            background: rgba(245,239,225,.92);
+            backdrop-filter: blur(12px);
+        }
+        .feature-detail-kicker {
+            flex: 1;
+            color: var(--rust);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .28em;
+        }
+        .feature-detail-back {
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--indigo);
+            border-radius: 50%;
+            background: transparent;
+            color: var(--indigo);
+            font-size: 20px;
+            cursor: pointer;
+            transition: .25s;
+        }
+        .feature-detail-back:hover {
+            background: var(--indigo);
+            color: #fff;
+            transform: translateX(-3px);
+        }
+        .feature-detail-body {
+            max-width: 1380px;
+            width: 100%;
+            margin: 0 auto;
+            padding: clamp(28px,5vw,68px) clamp(18px,4vw,56px);
+            display: grid;
+            grid-template-columns: minmax(260px,.82fr) minmax(420px,1.18fr);
+            gap: clamp(24px,5vw,64px);
+            align-items: center;
+        }
+        .feature-detail-copy {
+            position: relative;
+            z-index: 2;
+        }
+        .feature-detail-symbol {
+            width: 82px;
+            height: 82px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 22px;
+            border: 2px solid var(--indigo);
+            border-radius: 50%;
+            background: var(--orange);
+            color: #fff;
+            font: 900 38px "Microsoft YaHei", serif;
+            box-shadow: 9px 9px 0 rgba(26,59,112,.12);
+            transform: rotate(-8deg);
+        }
+        .feature-detail-copy h2 {
+            color: var(--indigo);
+            font-size: clamp(42px,6vw,82px);
+            line-height: 1;
+            letter-spacing: .12em;
+        }
+        .feature-detail-copy h2::after {
+            content: "";
+            display: block;
+            width: 82px;
+            height: 5px;
+            margin-top: 18px;
+            background: var(--orange);
+        }
+        .feature-detail-lead {
+            max-width: 520px;
+            margin-top: 22px;
+            color: #555;
+            font-size: clamp(16px,1.5vw,20px);
+            line-height: 2;
+        }
+        .feature-detail-visual {
+            position: relative;
+            min-height: 520px;
+            overflow: hidden;
+            border-radius: 4px 4px 72px 4px;
+            box-shadow: 18px 18px 0 rgba(26,59,112,.10);
+            background: var(--indigo);
+        }
+        .feature-detail-visual::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(135deg,transparent 58%,rgba(212,160,72,.32)),
+                linear-gradient(to top,rgba(26,59,112,.55),transparent 62%);
+        }
+        .feature-detail-visual img {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            inset: 0;
+            object-fit: cover;
+            filter: saturate(.9) contrast(1.05);
+            transform: scale(1.08);
+            transition: transform 1.1s cubic-bezier(.16,1,.3,1);
+        }
+        .feature-detail.open .feature-detail-visual img {
+            transform: scale(1);
+        }
+        .feature-detail-visual-label {
+            position: absolute;
+            z-index: 2;
+            left: 24px;
+            bottom: 24px;
+            color: #fff;
+            writing-mode: vertical-rl;
+            font-size: 18px;
+            letter-spacing: .42em;
+        }
+        .feature-detail-tabs {
+            display: flex;
+            gap: 8px;
+            margin-top: 28px;
+        }
+        .feature-detail-tab {
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(26,59,112,.22);
+            border-radius: 50%;
+            background: transparent;
+            color: var(--indigo);
+            font: 900 16px "Microsoft YaHei", serif;
+            cursor: pointer;
+            transition: .25s;
+        }
+        .feature-detail-tab.active,
+        .feature-detail-tab:hover {
+            border-color: var(--orange);
+            background: var(--orange);
+            color: #fff;
+        }
+        .feature-detail-copy.is-leaving .feature-detail-symbol,
+        .feature-detail-copy.is-leaving h2,
+        .feature-detail-copy.is-leaving .feature-detail-lead,
+        .feature-detail-copy.is-leaving .feature-detail-tabs {
+            animation: featureTextExit .24s cubic-bezier(.55,.05,.8,.3) both;
+        }
+        .feature-detail-copy.is-leaving h2 { animation-delay: .02s; }
+        .feature-detail-copy.is-leaving .feature-detail-lead { animation-delay: .05s; }
+        .feature-detail-copy.is-leaving .feature-detail-tabs { animation-delay: .08s; }
+        .feature-detail-copy.is-entering .feature-detail-symbol {
+            animation: featureSealEnter .58s cubic-bezier(.16,1,.3,1) both;
+        }
+        .feature-detail-copy.is-entering h2 {
+            animation: featureTitleEnter .72s .08s cubic-bezier(.16,1,.3,1) both;
+        }
+        .feature-detail-copy.is-entering .feature-detail-lead {
+            animation: featureTextEnter .62s .22s cubic-bezier(.16,1,.3,1) both;
+        }
+        .feature-detail-copy.is-entering .feature-detail-tabs {
+            animation: featureTextEnter .48s .34s cubic-bezier(.16,1,.3,1) both;
+        }
+        .feature-detail-kicker.is-entering {
+            animation: featureKickerEnter .46s cubic-bezier(.16,1,.3,1) both;
+        }
+        .feature-detail-visual.is-entering img {
+            animation: featureImageEnter .82s cubic-bezier(.16,1,.3,1) both;
+        }
+        .feature-detail-visual.is-entering .feature-detail-visual-label {
+            animation: featureVerticalEnter .62s .18s cubic-bezier(.16,1,.3,1) both;
+        }
+        @keyframes featureTextExit {
+            0% { opacity: 1; transform: translateX(0); filter: blur(0); }
+            100% { opacity: 0; transform: translateX(-38px); filter: blur(5px); }
+        }
+        @keyframes featureSealEnter {
+            0% { opacity: 0; transform: rotate(-28deg) scale(.35); }
+            70% { opacity: 1; transform: rotate(2deg) scale(1.08); }
+            100% { opacity: 1; transform: rotate(-8deg) scale(1); }
+        }
+        @keyframes featureTitleEnter {
+            0% { opacity: 0; transform: translateY(42px) skewY(4deg); clip-path: inset(100% 0 0 0); }
+            100% { opacity: 1; transform: translateY(0) skewY(0); clip-path: inset(0 0 0 0); }
+        }
+        @keyframes featureTextEnter {
+            0% { opacity: 0; transform: translateX(28px); filter: blur(5px); }
+            100% { opacity: 1; transform: translateX(0); filter: blur(0); }
+        }
+        @keyframes featureKickerEnter {
+            0% { opacity: 0; transform: translateX(-18px); letter-spacing: .12em; }
+            100% { opacity: 1; transform: translateX(0); letter-spacing: .28em; }
+        }
+        @keyframes featureImageEnter {
+            0% { opacity: .15; transform: scale(1.18) translateX(18px); filter: saturate(.5) blur(8px); }
+            100% { opacity: 1; transform: scale(1); filter: saturate(.9) blur(0); }
+        }
+        @keyframes featureVerticalEnter {
+            0% { opacity: 0; transform: translateY(24px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== 商品展示区 ===== */
+        .products-section { padding: 40px 0 60px; }
+        .section-title { text-align: center; margin-bottom: 40px; }
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--indigo);
+            letter-spacing: 8px;
+        }
+        .section-title .deco-line {
+            width: 80px; height: 3px;
+            background: var(--orange);
+            margin: 12px auto 0;
+        }
+        .section-title p { color: #777; margin-top: 10px; font-size: 15px; }
+
+        /* ===== 商品筛选标签 ===== */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 36px;
+            flex-wrap: wrap;
+        }
+        .filter-tab {
+            padding: 8px 24px;
+            border: 2px solid var(--gold);
+            background: var(--cream);
+            color: var(--indigo);
+            cursor: pointer;
+            font-size: 15px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            font-family: inherit;
+            letter-spacing: 2px;
+        }
+        .filter-tab:hover { border-color: var(--orange); color: var(--orange); }
+        .filter-tab.active {
+            background: var(--indigo);
+            color: var(--cream);
+            border-color: var(--indigo);
+        }
+
+        /* ===== 智能甄选排序 ===== */
+        .smart-selection {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 16px;
+            margin: -16px 0 26px;
+            padding: 12px 14px;
+            border-top: 1px solid rgba(26,59,112,.12);
+            border-bottom: 1px solid rgba(26,59,112,.12);
+        }
+        .smart-selection-label {
+            color: var(--rust);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .18em;
+            white-space: nowrap;
+        }
+        .smart-selection-copy {
+            color: #777;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+        .smart-sort {
+            display: flex;
+            gap: 6px;
+        }
+        .smart-sort button {
+            min-height: 34px;
+            padding: 0 12px;
+            border: 1px solid rgba(26,59,112,.16);
+            border-radius: 18px;
+            background: var(--cream);
+            color: var(--indigo);
+            font: 800 12px "Microsoft YaHei", sans-serif;
+            cursor: pointer;
+            transition: .25s;
+        }
+        .smart-sort button.active,
+        .smart-sort button:hover {
+            border-color: var(--indigo);
+            background: var(--indigo);
+            color: #fff;
+        }
+
+        /* ===== 商品标签图谱：编辑式杂志布局 ===== */
+        .atlas-overlay {
+            position: fixed; inset: 0; z-index: 700;
+            background: #f3eddc;
+            color: var(--dark);
+            opacity: 0; visibility: hidden; overflow-y: auto;
+            transform: translateY(18px);
+            transition: opacity .38s, visibility .38s, transform .38s cubic-bezier(.16,1,.3,1);
+        }
+        .atlas-overlay.open { opacity: 1; visibility: visible; transform: translateY(0); }
+        .atlas-overlay::before {
+            content:""; position:fixed; inset:0; pointer-events:none;
+            background:
+                repeating-linear-gradient(90deg, rgba(26,59,112,.028) 0 1px, transparent 1px 32px),
+                url("data:image/svg+xml,%3Csvg width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.025'/%3E%3C/svg%3E");
+        }
+        .atlas-shell { position:relative; min-height:100vh; max-width:1480px; margin:auto; padding:22px clamp(18px,4vw,56px) 44px; }
+        .atlas-header {
+            height:86px; display:flex; align-items:center; gap:18px;
+            border-bottom:1px solid rgba(26,59,112,.18);
+        }
+        .atlas-index {
+            width:48px; height:48px; display:grid; place-items:center;
+            border-radius:50%; background:var(--indigo); color:#fff;
+            font:900 15px "Arial Black",sans-serif; letter-spacing:1px;
+        }
+        .atlas-heading { flex:1; }
+        .atlas-heading span { display:block; color:var(--rust); font:800 10px "Microsoft YaHei",sans-serif; letter-spacing:.32em; }
+        .atlas-heading h2 { margin-top:4px; color:var(--indigo); font-size:clamp(25px,3vw,38px); letter-spacing:.12em; }
+        .atlas-close {
+            width:44px; height:44px; border:1px solid rgba(26,59,112,.28);
+            border-radius:50%; background:transparent; color:var(--indigo);
+            font-size:22px; cursor:pointer; transition:.25s;
+        }
+        .atlas-close:hover { background:var(--indigo); color:#fff; }
+        .atlas-tags { display:flex; gap:10px; margin:18px 0 24px; }
+        .atlas-tag {
+            min-height:34px; padding:0 14px; border:0; border-bottom:2px solid transparent;
+            background:transparent; color:#777; font:800 12px "Microsoft YaHei",sans-serif;
+            letter-spacing:.12em; cursor:pointer; transition:.25s;
+        }
+        .atlas-tag.active, .atlas-tag:hover { color:var(--indigo); border-bottom-color:var(--orange); }
+        .atlas-layout { display:grid; grid-template-columns:minmax(0,1.34fr) minmax(360px,.66fr); gap:28px; align-items:start; }
+        .atlas-tree-lines path {
+            fill: none;
+            stroke: var(--indigo);
+            stroke-width: 5;
+            stroke-linecap: round;
+            vector-effect: non-scaling-stroke;
+        }
+        .atlas-tree-lines path.secondary {
+            stroke: var(--cyan);
+            stroke-width: 2;
+            stroke-dasharray: 5 8;
+        }
+        .atlas-tree-lines circle {
+            fill: var(--gold);
+            stroke: var(--indigo);
+            stroke-width: 4;
+            vector-effect: non-scaling-stroke;
+        }
+        .atlas-tree-leaf {
+            display: none;
+        }
+        .atlas-tree-leaf.leaf-a { left: 10%; top: 48px; transform: rotate(-28deg); }
+        .atlas-tree-leaf.leaf-b { left: 29%; top: 24px; transform: rotate(18deg) scale(.82); }
+        .atlas-tree-leaf.leaf-c { left: 71%; top: 28px; transform: rotate(-18deg) scale(.82); }
+        .atlas-tree-leaf.leaf-d { left: 88%; top: 52px; transform: rotate(28deg); }
+        .atlas-gallery {
+            display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px;
+        }
+        .atlas-gallery.flow-mode {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 16px;
+        }
+        .atlas-gallery.flow-enter .atlas-card {
+            animation: atlasCardFlow .72s cubic-bezier(.16,1,.3,1) both;
+        }
+        .atlas-gallery.flow-enter .atlas-card:nth-child(2) { animation-delay: .06s; }
+        .atlas-gallery.flow-enter .atlas-card:nth-child(3) { animation-delay: .12s; }
+        .atlas-gallery.flow-enter .atlas-card:nth-child(4) { animation-delay: .18s; }
+        @keyframes atlasCardFlow {
+            from { opacity: 0; transform: translateY(26px) scale(.94); filter: blur(3px); }
+            to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        }
+        .atlas-card {
+            position:relative; min-height:260px; overflow:hidden;
+            border-radius:18px;
+            background:#fff; cursor:pointer;
+            box-shadow:0 14px 34px rgba(26,59,112,.12);
+            transition:
+                min-height .55s cubic-bezier(.16,1,.3,1),
+                width .55s cubic-bezier(.16,1,.3,1),
+                transform .32s cubic-bezier(.16,1,.3,1),
+                box-shadow .32s,
+                border-radius .32s;
+        }
+        .atlas-card.hidden {
+            display:none;
+        }
+        .atlas-card img {
+            position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+            filter:saturate(.88) contrast(1.04); transition:.45s;
+        }
+        .atlas-card::after {
+            content:""; position:absolute; inset:0;
+            border-radius:inherit;
+            background:linear-gradient(to top,rgba(26,59,112,.88),transparent 58%);
+        }
+        .atlas-card:hover {
+            transform:translateY(-5px) scale(1.008);
+            box-shadow:0 22px 48px rgba(26,59,112,.22);
+        }
+        .atlas-card.selected {
+            min-height:460px;
+            border-radius:24px;
+            box-shadow:
+                0 28px 60px rgba(26,59,112,.24),
+                0 8px 18px rgba(160,82,45,.10);
+        }
+        .atlas-card.selected::before {
+            content:"SELECTED"; position:absolute; z-index:4; right:10px; top:10px;
+            padding:4px 7px; background:var(--orange); color:#fff;
+            font:800 9px "Microsoft YaHei",sans-serif; letter-spacing:.12em;
+        }
+        .atlas-card:hover img { transform:scale(1.035); filter:saturate(1.05) contrast(1.02); }
+        .atlas-card-meta { position:absolute; z-index:3; left:16px; right:16px; bottom:14px; color:#fff; }
+        .atlas-card-tag { display:block; margin-bottom:5px; color:#f0c45d; font:800 10px "Microsoft YaHei",sans-serif; letter-spacing:.18em; }
+        .atlas-card h3 { font-size:clamp(15px,1.35vw,20px); line-height:1.35; letter-spacing:.06em; }
+        .atlas-card-no { position:absolute; z-index:4; left:12px; top:8px; color:#fff; font:900 20px "Arial Black",sans-serif; text-shadow:0 2px 8px rgba(0,0,0,.35); }
+        .atlas-purchase-cta {
+            display: none;
+            width: 100%;
+            min-height: 92px;
+            margin-top: 2px;
+            padding: 14px 18px;
+            border: 0;
+            border-radius: 18px;
+            background:
+                linear-gradient(105deg, var(--indigo) 0 72%, var(--orange) 72% 100%);
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 16px 36px rgba(26,59,112,.18);
+            text-align: left;
+            transition: .32s cubic-bezier(.16,1,.3,1);
+        }
+        .atlas-gallery.flow-mode .atlas-purchase-cta {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            animation: atlasCardFlow .72s .18s cubic-bezier(.16,1,.3,1) both;
+        }
+        .atlas-purchase-cta:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 22px 48px rgba(26,59,112,.24);
+        }
+        .cta-copy {
+            min-width: 0;
+        }
+        .cta-copy span {
+            display: block;
+            color: #f1d18b;
+            font: 800 10px "Microsoft YaHei", sans-serif;
+            letter-spacing: .22em;
+        }
+        .cta-copy strong {
+            display: block;
+            margin-top: 5px;
+            font-size: clamp(16px, 1.7vw, 21px);
+            letter-spacing: .08em;
+        }
+        .cta-action {
+            display: grid;
+            place-items: center;
+            width: 58px;
+            height: 58px;
+            margin-right: 8px;
+            border: 1px solid rgba(255,255,255,.58);
+            border-radius: 50%;
+            font-size: 26px;
+        }
+        .atlas-analysis {
+            min-height:534px; padding:24px 26px 20px;
+            border-left:1px solid rgba(26,59,112,.16); background:rgba(250,246,237,.58);
+        }
+        .atlas-analysis-head { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:20px; }
+        .atlas-analysis-head span { color:var(--rust); font-size:10px; letter-spacing:.22em; }
+        .atlas-analysis-head h3 { color:var(--indigo); margin-top:5px; font-size:24px; letter-spacing:.08em; }
+        .atlas-analysis-head strong { color:var(--orange); font-size:28px; }
+        .atlas-report {
+            height: 520px;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            border-top: 1px solid rgba(26,59,112,.18);
+        }
+        .report-hero {
+            display: grid;
+            grid-template-columns: 132px 1fr;
+            gap: 16px;
+            align-items: center;
+            padding: 18px 0 14px;
+            border-bottom: 1px solid rgba(26,59,112,.12);
+        }
+        .report-score {
+            width: 132px;
+            height: 132px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background:
+                radial-gradient(circle, var(--cream) 0 58%, transparent 59%),
+                conic-gradient(var(--orange) 0 94%, rgba(26,59,112,.10) 94%);
+            color: var(--indigo);
+            text-align: center;
+        }
+        .report-score strong {
+            display: block;
+            font: 900 38px/1 "Arial Black", sans-serif;
+            letter-spacing: -2px;
+        }
+        .report-score small {
+            display: block;
+            margin-top: 4px;
+            color: var(--rust);
+            font: 800 9px "Microsoft YaHei", sans-serif;
+            letter-spacing: .14em;
+        }
+        .report-name {
+            min-width: 0;
+        }
+        .report-name span {
+            color: var(--rust);
+            font: 800 10px "Microsoft YaHei", sans-serif;
+            letter-spacing: .18em;
+        }
+        .report-name h4 {
+            margin: 6px 0 4px;
+            color: var(--indigo);
+            font-size: 28px;
+            line-height: 1.08;
+            letter-spacing: .08em;
+        }
+        .report-name p {
+            color: #777;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+        .report-bars {
+            display: grid;
+            align-content: center;
+            gap: 18px;
+            padding: 20px 0;
+        }
+        .report-bar {
+            display: grid;
+            grid-template-columns: 86px 1fr 34px;
+            gap: 12px;
+            align-items: center;
+        }
+        .report-bar label {
+            color: #555;
+            font-size: 12px;
+            letter-spacing: .08em;
+        }
+        .report-track {
+            height: 7px;
+            background: rgba(26,59,112,.10);
+            overflow: hidden;
+        }
+        .report-fill {
+            height: 100%;
+            width: 94%;
+            background: linear-gradient(90deg, var(--indigo), var(--cyan), var(--orange));
+            transform-origin: left;
+            transition: width .55s cubic-bezier(.16,1,.3,1);
+        }
+        .report-bar strong {
+            color: var(--indigo);
+            font-size: 14px;
+            text-align: right;
+        }
+        .report-footer {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid rgba(26,59,112,.12);
+        }
+        .report-stat {
+            padding: 14px 10px 2px;
+            border-right: 1px solid rgba(26,59,112,.10);
+        }
+        .report-stat:last-child { border-right: 0; }
+        .report-stat span {
+            display: block;
+            color: #888;
+            font-size: 9px;
+            letter-spacing: .12em;
+        }
+        .report-stat strong {
+            display: block;
+            margin-top: 3px;
+            color: var(--indigo);
+            font-size: 15px;
+        }
+        .atlas-report.updating .report-score,
+        .atlas-report.updating .report-name,
+        .atlas-report.updating .report-bars {
+            animation: reportFade .42s ease both;
+        }
+        @keyframes reportFade {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== 商品网格 — 网易云风格 ===== */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 0 -10px;
+        }
+        /* ===== 商品卡片 — 网易云风格 ===== */
+        .product-card {
+            background: var(--cream);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            padding: 0;
+            margin: 0 10px;
+            height: 100%;
+            box-sizing: border-box;
+        }
+        .product-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 16px 40px rgba(26,59,112,0.25);
+        }
+        .product-card.hidden { display: none; }
+        .product-card.fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        .product-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* 响应式调整 */
+        @media (max-width: 1200px) {
+            .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .product-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 968px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 568px) {
+            .features { grid-template-columns: 1fr; }
+            .product-grid { grid-template-columns: repeat(1, 1fr); }
+        }
+
+        .product-img-wrap {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+        }
+        .product-img-wrap img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: all 0.5s ease;
+        }
+        .product-card:hover .product-img-wrap img { 
+            transform: scale(1.1);
+        }
+
+        /* 商品图片悬浮效果 */
+        .img-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(26,59,112,0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+            border-radius: 8px 8px 0 0;
+        }
+        .product-card:hover .img-overlay { 
+            background: rgba(26,59,112,0.6);
+        }
+        .quick-view-btn {
+            padding: 8px 20px;
+            background: var(--cream);
+            color: var(--indigo);
+            border: none;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            letter-spacing: 2px;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        .product-card:hover .quick-view-btn {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* 图片悬浮遮罩 + 快速查看 */
+        .img-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(26,59,112,0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+        .product-card:hover .img-overlay { background: rgba(26,59,112,0.4); }
+        .quick-view-btn {
+            padding: 10px 28px;
+            background: var(--cream);
+            color: var(--indigo);
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            letter-spacing: 3px;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.3s, transform 0.3s;
+            font-family: inherit;
+        }
+        .product-card:hover .quick-view-btn {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 12px; left: 12px;
+            background: var(--orange);
+            color: var(--cream);
+            padding: 4px 14px;
+            font-size: 13px;
+            border-radius: 2px;
+            letter-spacing: 2px;
+            z-index: 5;
+        }
+        .product-info {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .product-info h3 {
+            color: var(--indigo);
+            font-size: 16px;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            font-weight: 500;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .product-info .desc {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 12px;
+            flex: 1;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+        }
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .price {
+            font-size: 22px;
+            color: var(--orange);
+            font-weight: bold;
+        }
+        .price-old {
+            font-size: 13px;
+            color: #aaa;
+            text-decoration: line-through;
+        }
+        .price-unit { font-size: 12px; color: #888; }
+
+        /* 商品标签 */
+        .product-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--orange);
+            color: var(--cream);
+            padding: 4px 10px;
+            font-size: 12px;
+            border-radius: 4px;
+            letter-spacing: 1px;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(230,124,46,0.3);
+        }
+
+        /* ===== 数量选择器 — 网易云风格 ===== */
+        .qty-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .qty-label {
+            font-size: 13px;
+            color: #666;
+        }
+        .qty-control {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .qty-btn {
+            width: 28px; height: 28px;
+            border: none;
+            background: #f5f5f5;
+            color: #666;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .qty-btn:hover { background: var(--orange); color: var(--cream); }
+        .qty-val {
+            width: 40px;
+            height: 28px;
+            border: none;
+            border-left: 1px solid #ddd;
+            border-right: 1px solid #ddd;
+            text-align: center;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        /* ===== 加入购物车按钮 — 网易云风格 ===== */
+        .btn-add-cart {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: var(--indigo);
+            color: var(--cream);
+            text-align: center;
+            text-decoration: none;
+            font-size: 15px;
+            letter-spacing: 2px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            margin-top: auto;
+        }
+        .btn-add-cart:hover {
+            background: var(--orange);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(230,124,46,0.3);
+        }
+        .btn-add-cart:active {
+            transform: scale(0.98);
+        }
+
+        /* ===== 飞入购物车动画元素 ===== */
+        .fly-img {
+            position: fixed;
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            z-index: 9999;
+            pointer-events: none;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+            transition: all 0.8s cubic-bezier(0.5, -0.5, 0.8, 0.8);
+        }
+
+        /* ===== 侧边购物车抽屉 ===== */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 300;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        .cart-overlay.open { opacity: 1; visibility: visible; }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0; right: -420px;
+            width: 380px;
+            max-width: 90vw;
+            height: 100vh;
+            background: var(--cream);
+            z-index: 301;
+            transition: right 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -8px 0 32px rgba(0,0,0,0.15);
+        }
+        .cart-drawer.open { right: 0; }
+        .cart-header {
+            padding: 20px 24px;
+            background: var(--indigo);
+            color: var(--cream);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cart-header h3 { font-size: 20px; letter-spacing: 4px; color: var(--gold); }
+        .cart-close {
+            background: none;
+            border: none;
+            color: var(--cream);
+            font-size: 24px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .cart-close:hover { color: var(--orange); }
+        .cart-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 20px;
+        }
+        .cart-empty {
+            text-align: center;
+            color: #aaa;
+            padding: 60px 20px;
+            font-size: 15px;
+        }
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid #e0d8c8;
+            align-items: center;
+        }
+        .cart-item img {
+            width: 64px; height: 64px;
+            border-radius: 6px;
+            object-fit: cover;
+        }
+        .cart-item-info { flex: 1; }
+        .cart-item-info h4 { font-size: 15px; color: var(--indigo); margin-bottom: 4px; }
+        .cart-item-info .item-price { color: var(--orange); font-size: 16px; font-weight: bold; }
+        .cart-item-info .item-price small { color: #888; font-weight: normal; font-size: 12px; }
+        .cart-item-qty {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .cart-item-qty button {
+            width: 26px; height: 26px;
+            border: 1px solid var(--gold);
+            background: var(--cream);
+            color: var(--indigo);
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        .cart-item-qty button:hover { background: var(--gold); color: var(--cream); }
+        .cart-item-qty span { width: 28px; text-align: center; font-size: 15px; }
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: #c0392b;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 4px;
+        }
+        .cart-footer {
+            padding: 20px 24px;
+            border-top: 2px solid var(--gold);
+            background: var(--paper);
+        }
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 16px;
+        }
+        .cart-total .label { font-size: 16px; color: #555; }
+        .cart-total .amount { font-size: 28px; color: var(--orange); font-weight: bold; }
+        .btn-checkout {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: var(--orange);
+            color: var(--cream);
+            text-align: center;
+            border: none;
+            border-radius: 4px;
+            font-size: 18px;
+            letter-spacing: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-family: inherit;
+        }
+        .btn-checkout:hover { background: var(--rust); }
+
+        /* ===== 商品详情弹窗 ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 400;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.open { opacity: 1; visibility: visible; }
+        .modal-box {
+            background: var(--cream);
+            border-radius: 8px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+            position: relative;
+            box-shadow: 0 24px 64px rgba(0,0,0,0.3);
+        }
+        .modal-overlay.open .modal-box { transform: scale(1); }
+        .modal-img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 8px 0 0 8px;
+            min-height: 400px;
+        }
+        .modal-content { padding: 32px 28px; }
+        .modal-content h2 {
+            color: var(--indigo);
+            font-size: 24px;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+        .modal-content .modal-desc {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 20px;
+            line-height: 2;
+        }
+        .modal-content .modal-price {
+            font-size: 36px;
+            color: var(--orange);
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .modal-content .modal-price .old {
+            font-size: 18px;
+            color: #aaa;
+            text-decoration: line-through;
+            font-weight: normal;
+            margin-left: 8px;
+        }
+        .modal-close {
+            position: absolute;
+            top: 12px; right: 16px;
+            background: rgba(0,0,0,0.3);
+            border: none;
+            color: #fff;
+            font-size: 28px;
+            cursor: pointer;
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            z-index: 10;
+        }
+        .modal-close:hover { background: rgba(0,0,0,0.6); }
+
+        /* ===== 回到顶部 ===== */
+        .back-top {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            width: 48px; height: 48px;
+            background: var(--indigo);
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            font-size: 22px;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+            z-index: 150;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .back-top.show { opacity: 1; visibility: visible; }
+        .back-top:hover { transform: translateY(-4px); background: var(--orange); }
+
+        /* ===== 风物故事区 ===== */
+        .story-section {
+            background: var(--indigo);
+            color: var(--cream);
+            padding: 60px 24px;
+            margin: 40px 0;
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+        .story-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 6px;
+            background: repeating-linear-gradient(90deg, var(--gold) 0, var(--gold) 12px, var(--cyan) 12px, var(--cyan) 24px);
+        }
+        .story-section h2 {
+            color: var(--gold);
+            font-size: 30px;
+            letter-spacing: 6px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .story-section p {
+            font-size: 16px;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            line-height: 2;
+        }
+
+        /* ===== 页脚 ===== */
+        footer {
+            text-align: center;
+            padding: 36px 20px;
+            font-size: 14px;
+            background: var(--dark);
+            color: var(--cream);
+        }
+        footer .footer-deco {
+            width: 120px; height: 3px;
+            background: var(--gold);
+            margin: 0 auto 16px;
+        }
+
+        /* ===== Toast 提示 ===== */
+        .toast {
+            position: fixed;
+            top: 80px; left: 50%;
+            transform: translateX(-50%) translateY(-60px);
+            background: var(--indigo);
+            color: var(--cream);
+            padding: 14px 32px;
+            border-radius: 6px;
+            font-size: 15px;
+            letter-spacing: 2px;
+            z-index: 500;
+            opacity: 0;
+            transition: transform 0.3s, opacity 0.3s;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            border: 1px solid var(--gold);
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .opening-sun {
+                width: 210px;
+                top: 9%;
+                right: -38px;
+            }
+            .japan-copy {
+                left: 24px;
+                right: 24px;
+                top: 38%;
+            }
+            .japan-copy h2 span {
+                font-size: 28px;
+            }
+            .japan-copy h2 strong {
+                font-size: clamp(64px, 20vw, 92px);
+                -webkit-text-stroke-width: 2px;
+                text-shadow:
+                    6px 6px 0 #c94b37,
+                    10px 10px 0 rgba(26,59,112,0.16);
+            }
+            .japan-kicker {
+                font-size: 10px;
+                letter-spacing: 0.16em;
+            }
+            .japan-copy p {
+                letter-spacing: 0.18em;
+                font-size: 10px;
+            }
+            .japan-seal {
+                right: 18px;
+                bottom: 90px;
+            }
+            .japan-vertical {
+                display: none;
+            }
+            .opening-progress {
+                left: 24px;
+                bottom: 5%;
+                width: 42vw;
+            }
+            .opening-copy {
+                left: 24px;
+                right: 24px;
+                top: 43%;
+            }
+            .opening-title {
+                font-size: clamp(44px, 14vw, 78px);
+                letter-spacing: 4px;
+            }
+            .opening-title .title-top {
+                letter-spacing: 0.28em;
+            }
+            .opening-title .title-main {
+                -webkit-text-stroke-width: 1px;
+                text-shadow:
+                    5px 5px 0 #ff4fb6,
+                    -4px -3px 0 #27d8e8,
+                    10px 10px 0 rgba(7,17,45,0.92);
+            }
+            .opening-title .title-sub {
+                letter-spacing: 0.2em;
+                padding-left: 10px;
+                border-right-width: 5px;
+            }
+            .opening-kicker {
+                letter-spacing: 0.25em;
+            }
+            .opening-waves {
+                width: 150%;
+                left: -28%;
+                height: 58%;
+            }
+            .opening-kanji {
+                display: none;
+            }
+            .opening-progress {
+                left: 24px;
+                bottom: 5%;
+                width: 42vw;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cyber-opening *,
+            .cyber-opening::before,
+            .cyber-opening::after,
+            .feature-detail *,
+            .feature-detail::before,
+            .feature-detail::after {
+                animation-duration: 0.01ms !important;
+                animation-delay: 0ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        @media (max-width: 968px) {
+            .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .atlas-layout { grid-template-columns: 1fr; }
+            .atlas-analysis { min-height: 420px; border-left: 0; border-top: 1px solid rgba(26,59,112,.16); }
+            .attribute-map { height: 390px; }
+            .feature-detail-body {
+                grid-template-columns: 1fr;
+                align-content: start;
+            }
+            .feature-detail-visual {
+                min-height: 380px;
+            }
+        }
+        @media (max-width: 568px) {
+            .feature-detail-header { height: 70px; }
+            .feature-detail-body {
+                padding-top: 22px;
+                gap: 18px;
+            }
+            .feature-detail-symbol {
+                width: 62px;
+                height: 62px;
+                margin-bottom: 14px;
+                font-size: 28px;
+            }
+            .feature-detail-copy h2 { font-size: 38px; }
+            .feature-detail-lead {
+                margin-top: 14px;
+                font-size: 14px;
+                line-height: 1.8;
+            }
+            .feature-detail-visual {
+                min-height: 280px;
+                border-radius: 4px 4px 42px 4px;
+            }
+            .feature-detail-tabs { margin-top: 16px; }
+            .atlas-shell { padding: 14px 12px 32px; }
+            .atlas-header { gap: 10px; }
+            .atlas-index { width: 42px; height: 42px; font-size: 14px; }
+            .atlas-heading h2 { font-size: 21px; letter-spacing: 0.08em; }
+            .atlas-gallery { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .atlas-card { min-height: 210px; }
+            .atlas-card-meta { left: 10px; right: 10px; bottom: 10px; }
+            .atlas-card h3 { font-size: 13px; }
+            .atlas-card-no { font-size: 18px; }
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 768px) {
+            .topbar {
+                height: auto;
+                min-height: 60px;
+                flex-wrap: wrap;
+                gap: 6px;
+                padding: 8px 12px;
+            }
+            .topbar .logo { margin-right: 8px; font-size: 16px; }
+            .topbar nav {
+                order: 3;
+                width: 100%;
+                overflow-x: auto;
+                justify-content: space-between;
+            }
+            .topbar nav a { height: 42px; line-height: 42px; padding: 0 10px; }
+            .topbar nav a.active::after { left: 10px; right: 10px; }
+            .topbar nav .atlas-nav { height: 42px; padding: 0 10px; }
+            .search-box {
+                order: 2;
+                max-width: none;
+                min-width: 150px;
+                margin: 0 8px;
+            }
+            .top-actions { order: 2; }
+            .cart-btn { padding: 6px 10px; }
+            .banner-overlay h1 { letter-spacing: 4px; }
+            .section-title h2 { font-size: 26px; letter-spacing: 4px; }
+            .modal-box { grid-template-columns: 1fr; }
+            .modal-img { border-radius: 8px 8px 0 0; min-height: 260px; }
+            .cart-btn { margin-left: 0; }
+        }
+    </style>
+</head>
+<body class="opening-lock">
+
+    <!-- ===== 赛博浮世绘开场 ===== -->
+    <div class="cyber-opening" id="cyberOpening" role="dialog" aria-label="赣南脐橙开场动画" aria-modal="true">
+        <svg class="japan-opening-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="1600" height="900" fill="#f3ead3"/>
+            <circle cx="1180" cy="225" r="150" fill="#c94b37"/>
+            <g fill="#1a3b70" opacity=".11">
+                <circle cx="1180" cy="225" r="172"/>
+                <circle cx="1180" cy="225" r="190"/>
+            </g>
+            <g fill="none" stroke="#1a3b70" stroke-width="10" opacity=".72">
+                <path d="M-120 220 C90 120 270 300 470 190 C670 80 840 250 1040 145"/>
+                <path d="M960 155 C1120 90 1280 220 1640 120"/>
+            </g>
+            <g fill="none" stroke="#1a3b70" stroke-width="3" opacity=".38">
+                <path d="M-100 240 C90 140 270 320 470 210 C670 100 840 270 1040 165"/>
+                <path d="M980 175 C1120 110 1280 240 1640 140"/>
+            </g>
+            <path d="M440 610 L800 245 L1160 610 Z" fill="#d9d4bf" stroke="#1a3b70" stroke-width="14"/>
+            <path d="M800 245 L875 328 L838 310 L812 355 L790 326 L760 342 Z" fill="#f3ead3"/>
+            <path d="M440 610 C600 555 690 600 800 548 C930 485 1040 550 1160 610 Z" fill="#708d8d" opacity=".52"/>
+            <g fill="#1a3b70">
+                <path d="M70 590 C170 530 230 620 340 565 C420 525 500 610 590 550 L590 610 L70 610Z"/>
+                <path d="M1020 590 C1130 520 1220 610 1320 550 C1420 490 1510 575 1660 530 L1660 610 L1020 610Z"/>
+            </g>
+            <g fill="#f3ead3" stroke="#1a3b70" stroke-width="5">
+                <path d="M0 610 C180 540 300 660 470 590 C650 515 790 650 980 575 C1180 500 1400 650 1600 560 L1600 900 L0 900Z"/>
+                <path d="M0 700 C190 610 330 760 520 680 C720 595 860 750 1050 675 C1260 590 1430 745 1600 665" fill="none"/>
+            </g>
+            <g fill="#1a3b70" stroke="#1a3b70" stroke-width="4">
+                <path d="M124 680 C210 610 300 710 390 650 C470 595 530 685 610 630 C690 575 760 670 840 610 C920 550 1000 650 1080 590 C1160 530 1260 630 1370 560 C1440 518 1510 575 1580 535 L1580 710 C1450 760 1320 690 1200 745 C1040 815 900 710 760 770 C590 840 430 730 280 800 C180 845 80 790 0 760Z" opacity=".94"/>
+                <path d="M80 760 C180 710 260 790 360 740 C460 690 540 790 640 740 C740 690 820 790 920 740 C1020 690 1100 790 1200 740 C1300 690 1400 790 1520 720" fill="none" stroke="#f3ead3" stroke-width="8" opacity=".7"/>
+            </g>
+            <g transform="translate(1280 420)" fill="#9a3c2f" stroke="#2a1f14" stroke-width="5">
+                <rect x="-150" y="-18" width="300" height="28"/>
+                <rect x="-112" y="10" width="224" height="22"/>
+                <rect x="-95" y="32" width="26" height="300"/>
+                <rect x="69" y="32" width="26" height="300"/>
+                <rect x="-125" y="-55" width="250" height="24"/>
+                <path d="M-145 -55 Q0 -92 145 -55Z"/>
+            </g>
+            <g fill="#1a3b70" opacity=".78">
+                <path d="M330 340 q18 -18 36 0 q18 -18 36 0"/>
+                <path d="M390 300 q14 -14 28 0 q14 -14 28 0"/>
+            </g>
+        </svg>
+        <div class="japan-seal">甘<br>橙</div>
+        <div class="japan-copy">
+            <div class="japan-kicker">赣南產 · 浮世絵図</div>
+            <h2><span>赣南</span><strong>脐橙</strong></h2>
+            <p>山海之果 / SOUTHERN ORANGE</p>
+        </div>
+        <div class="japan-vertical">甘　い　光　を　運　ぶ</div>
+        <button class="opening-skip" type="button" id="openingSkip" aria-label="跳过开场动画">跳过 SKIP</button>
+        <div class="opening-progress"></div>
+    </div>
+
+    <!-- ===== 顶部导航 ===== -->
+    <div class="topbar">
+        <div class="logo"><span class="dot"></span>赣南脐橙 · 浮世绘</div>
+        <nav>
+            <a href="#home" class="active">首页</a>
+            <a href="#products">商品</a>
+            <a href="#story">风物</a>
+            <a href="#contact">联系</a>
+            <button class="atlas-nav" type="button" onclick="openAtlas('all')">标签图谱</button>
+        </nav>
+        <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input id="productSearch" type="search" placeholder="搜索商品名称或特色" autocomplete="off">
+        </div>
+        <div class="top-actions">
+            <button class="cart-btn" onclick="toggleCart()" aria-label="打开购物车">
+                🛒 购物车 <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== 商品标签图谱页面 ===== -->
+    <div class="atlas-overlay" id="atlasOverlay" role="dialog" aria-modal="true" aria-labelledby="atlasTitle">
+        <div class="atlas-shell">
+            <header class="atlas-header">
+                <div class="atlas-index">AT</div>
+                <div class="atlas-heading">
+                    <span>ORANGE ATTRIBUTE MAP / 赣南 360°</span>
+                    <h2 id="atlasTitle">商品标签图谱</h2>
+                </div>
+                <button class="atlas-close" type="button" onclick="closeAtlas()" aria-label="关闭标签图谱">×</button>
+            </header>
+
+            <div class="atlas-tags" aria-label="商品标签筛选">
+                <button class="atlas-tag active" type="button" data-atlas-filter="all"><span>全部 04</span></button>
+                <button class="atlas-tag" type="button" data-atlas-filter="精选"><span>精选果 01</span></button>
+                <button class="atlas-tag" type="button" data-atlas-filter="礼盒"><span>礼盒装 01</span></button>
+                <button class="atlas-tag" type="button" data-atlas-filter="热销"><span>家庭装 01</span></button>
+                <button class="atlas-tag" type="button" data-atlas-filter="新品"><span>尊享装 01</span></button>
+            </div>
+
+            <div class="atlas-layout">
+                <section class="atlas-gallery" aria-label="标签商品图片">
+                    <article class="atlas-card" data-atlas-category="精选" data-product-index="0" onclick="selectAtlasProduct(0)">
+                        <img src="图片/R-C.jpg" alt="赣南脐橙精选大果">
+                        <span class="atlas-card-no">01</span>
+                        <div class="atlas-card-meta">
+                            <span class="atlas-card-tag">精选</span>
+                            <h3>赣南脐橙 · 精选大果</h3>
+                        </div>
+                    </article>
+                    <article class="atlas-card" data-atlas-category="礼盒" data-product-index="1" onclick="selectAtlasProduct(1)">
+                        <img src="图片/OIP-C.webp" alt="赣南脐橙特级礼盒">
+                        <span class="atlas-card-no">02</span>
+                        <div class="atlas-card-meta">
+                            <span class="atlas-card-tag">礼盒</span>
+                            <h3>赣南脐橙 · 特级礼盒</h3>
+                        </div>
+                    </article>
+                    <article class="atlas-card" data-atlas-category="热销" data-product-index="2" onclick="selectAtlasProduct(2)">
+                        <img src="图片/橙子.webp" alt="赣南脐橙家庭装">
+                        <span class="atlas-card-no">03</span>
+                        <div class="atlas-card-meta">
+                            <span class="atlas-card-tag">热销</span>
+                            <h3>赣南脐橙 · 家庭实惠装</h3>
+                        </div>
+                    </article>
+                    <article class="atlas-card" data-atlas-category="新品" data-product-index="3" onclick="selectAtlasProduct(3)">
+                        <img src="图片/jic.webp" alt="赣南脐橙尊享礼袋">
+                        <span class="atlas-card-no">04</span>
+                        <div class="atlas-card-meta">
+                            <span class="atlas-card-tag">新品</span>
+                            <h3>赣南脐橙 · 尊享礼袋</h3>
+                        </div>
+                    </article>
+                    <button class="atlas-purchase-cta" id="atlasPurchaseCta" type="button" onclick="openCurrentAtlasPurchase()">
+                        <span class="cta-copy">
+                            <span id="atlasCtaKicker">立即选购 / CURRENT ITEM</span>
+                            <strong id="atlasCtaTitle">赣南脐橙 · 精选大果</strong>
+                        </span>
+                        <span class="cta-action" aria-hidden="true">→</span>
+                    </button>
+                </section>
+
+                <aside class="atlas-analysis" aria-label="商品属性数据报表">
+                    <div class="atlas-analysis-head">
+                        <div>
+                            <span id="atlasMetricLabel">CURRENT VIEW / 全部商品</span>
+                            <h3 style="margin-top:6px;">商品属性报表</h3>
+                        </div>
+                        <strong id="atlasMetricCount">04</strong>
+                    </div>
+                    <div class="atlas-report" id="organicAttributeTree">
+                        <div class="report-hero">
+                            <div class="report-score" id="reportScoreRing">
+                                <div><strong id="atlasReportScore">94</strong><small>综合指数</small></div>
+                            </div>
+                            <div class="report-name">
+                                <span id="atlasReportType">赣南产区 / 精选系列</span>
+                                <h4 id="atlasRootName">脐橙精选大果</h4>
+                                <p id="atlasReportDesc">果径饱满、橙香清透，酸甜比例适中，适合鲜食与日常分享。</p>
+                            </div>
+                        </div>
+                        <div class="report-bars">
+                            <div class="report-bar">
+                                <label>果形饱满</label>
+                                <div class="report-track"><div class="report-fill" id="atlasLeafAFill"></div></div>
+                                <strong id="atlasLeafA">94</strong>
+                            </div>
+                            <div class="report-bar">
+                                <label>汁水丰盈</label>
+                                <div class="report-track"><div class="report-fill" id="atlasLeafBFill"></div></div>
+                                <strong id="atlasLeafB">98</strong>
+                            </div>
+                            <div class="report-bar">
+                                <label>包装设计</label>
+                                <div class="report-track"><div class="report-fill" id="atlasLeafCFill"></div></div>
+                                <strong id="atlasLeafC">86</strong>
+                            </div>
+                            <div class="report-bar">
+                                <label>社交适配</label>
+                                <div class="report-track"><div class="report-fill" id="atlasLeafDFill"></div></div>
+                                <strong id="atlasLeafD">92</strong>
+                            </div>
+                        </div>
+                        <div class="report-footer">
+                            <div class="report-stat"><span>产区</span><strong>赣南山地</strong></div>
+                            <div class="report-stat"><span>风味</span><strong id="atlasReportFlavor">甜润清香</strong></div>
+                            <div class="report-stat"><span>推荐场景</span><strong id="atlasReportScene">日常鲜食</strong></div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 纹样边框 ===== -->
+    <div class="wave-border"></div>
+
+    <!-- ===== Banner 大图 16:9 ===== -->
+    <div class="banner" id="home">
+        <img src="图片/R-C.jpg" alt="赣南脐橙 浮世绘风格">
+        <div class="banner-overlay">
+            <h1>赣南脐橙</h1>
+            <div class="tagline">浮世绘 · 山水风物 · 客家佳果</div>
+            <div class="scroll-hint">向下滚动 ↓</div>
+        </div>
+    </div>
+
+    <!-- ===== 海浪 SVG 分隔 ===== -->
+    <svg class="wave-sep" viewBox="0 0 1200 80" preserveAspectRatio="none">
+        <path fill="#1a3b70" d="M0,50 C150,10 300,70 450,30 C600,-10 750,60 900,25 C1050,-5 1150,40 1200,20 L1200,80 L0,80 Z"/>
+        <path fill="#38a8b0" d="M0,60 C120,30 280,65 420,40 C580,10 720,55 880,35 C1020,15 1120,50 1200,35 L1200,80 L0,80 Z" opacity="0.6"/>
+    </svg>
+
+    <div class="container">
+
+        <!-- ===== 卖点特色 ===== -->
+        <div class="features">
+            <div class="feature-card fade-in" data-feature="0" role="button" tabindex="0" onclick="openFeatureDetail(0,this)" onkeydown="if(event.key==='Enter'||event.key===' ')openFeatureDetail(0,this)">
+                <div class="feature-icon">橙</div>
+                <h3>果形饱满</h3>
+                <p>赣南山地滋养，果形匀称饱满，果皮细腻透亮，果肉紧实多汁。</p>
+            </div>
+            <div class="feature-card fade-in" data-feature="1" role="button" tabindex="0" onclick="openFeatureDetail(1,this)" onkeydown="if(event.key==='Enter'||event.key===' ')openFeatureDetail(1,this)">
+                <div class="feature-icon">甜</div>
+                <h3>酸甜适口</h3>
+                <p>日照与昼夜温差凝练清甜风味，微酸提香，入口鲜爽、回甘自然。</p>
+            </div>
+            <div class="feature-card fade-in" data-feature="2" role="button" tabindex="0" onclick="openFeatureDetail(2,this)" onkeydown="if(event.key==='Enter'||event.key===' ')openFeatureDetail(2,this)">
+                <div class="feature-icon">山</div>
+                <h3>山地天成</h3>
+                <p>赣南丘陵沃土与客家梯田水汽交融，让果香沉淀成独特产地记忆。</p>
+            </div>
+            <div class="feature-card fade-in" data-feature="3" role="button" tabindex="0" onclick="openFeatureDetail(3,this)" onkeydown="if(event.key==='Enter'||event.key===' ')openFeatureDetail(3,this)">
+                <div class="feature-icon">绘</div>
+                <h3>浮世绘风</h3>
+                <p>藏青浪纹、赭石日轮与青灰山影，让赣南果香以版画肌理重现。</p>
+            </div>
+        </div>
+
+        <!-- ===== 商品展示区 ===== -->
+        <div class="products-section" id="products">
+            <div class="section-title">
+                <h2>佳果甄选</h2>
+                <div class="deco-line"></div>
+                <p>赣南脐橙 · 浮世绘风物 · 产地直发</p>
+            </div>
+
+            <!-- 筛选标签 -->
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">全部</button>
+                <button class="filter-tab" data-filter="精选">精选</button>
+                <button class="filter-tab" data-filter="礼盒">礼盒</button>
+                <button class="filter-tab" data-filter="热销">热销</button>
+                <button class="filter-tab" data-filter="新品">新品</button>
+            </div>
+
+            <div class="smart-selection" aria-label="智能商品排序">
+                <span class="smart-selection-label">智能甄选</span>
+                <span class="smart-selection-copy" id="smartSelectionCopy">综合果形、风味、用户偏好与场景匹配度排序。</span>
+                <div class="smart-sort">
+                    <button type="button" class="active" data-sort="match">为你推荐</button>
+                    <button type="button" data-sort="price">低价优先</button>
+                    <button type="button" data-sort="new">新品优先</button>
+                </div>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                <!-- 商品卡片1 -->
+                <div class="product-card fade-in" data-category="精选">
+                    <div class="product-img-wrap" onclick="openModal(0)">
+                        <img src="图片/R-C.jpg" alt="赣南脐橙 精选果">
+                        <div class="product-tag">精选</div>
+                        <div class="img-overlay">
+                            <button class="quick-view-btn">快速查看</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>赣南脐橙 · 精选大果</h3>
+                        <p class="desc">单果约200g以上，果皮细腻，橙瓣通透多汁，酸甜均衡。</p>
+                        <div class="price-row">
+                            <span class="price">¥39.9</span>
+                            <span class="price-old">¥58.0</span>
+                            <span class="price-unit">/ 5斤装</span>
+                        </div>
+                        <div class="qty-row">
+                            <span class="qty-label">数量</span>
+                            <div class="qty-control">
+                                <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                                <input class="qty-val" type="text" value="1" readonly>
+                                <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                        </div>
+                        <button class="btn-add-cart" onclick="addToCart(this,0)">加入购物车</button>
+                    </div>
+                </div>
+
+                <!-- 商品卡片2 -->
+                <div class="product-card fade-in" data-category="礼盒">
+                    <div class="product-img-wrap" onclick="openModal(1)">
+                        <img src="图片/OIP-C.webp" alt="赣南脐橙 特级礼盒">
+                        <div class="product-tag">礼盒</div>
+                        <div class="img-overlay">
+                            <button class="quick-view-btn">快速查看</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>赣南脐橙 · 特级礼盒</h3>
+                        <p class="desc">精选特级果，浮世绘风礼盒包装，馈赠佳品，产地直发。</p>
+                        <div class="price-row">
+                            <span class="price">¥68.0</span>
+                            <span class="price-old">¥98.0</span>
+                            <span class="price-unit">/ 10斤装</span>
+                        </div>
+                        <div class="qty-row">
+                            <span class="qty-label">数量</span>
+                            <div class="qty-control">
+                                <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                                <input class="qty-val" type="text" value="1" readonly>
+                                <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                        </div>
+                        <button class="btn-add-cart" onclick="addToCart(this,1)">加入购物车</button>
+                    </div>
+                </div>
+
+                <!-- 商品卡片3 -->
+                <div class="product-card fade-in" data-category="热销">
+                    <div class="product-img-wrap" onclick="openModal(2)">
+                        <img src="图片/橙子.webp" alt="赣南脐橙 家庭装">
+                        <div class="product-tag">热销</div>
+                        <div class="img-overlay">
+                            <button class="quick-view-btn">快速查看</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>赣南脐橙 · 家庭实惠装</h3>
+                        <p class="desc">家庭分享装，果形饱满，汁水充盈，适合日常鲜食榨汁。</p>
+                        <div class="price-row">
+                            <span class="price">¥29.9</span>
+                            <span class="price-old">¥45.0</span>
+                            <span class="price-unit">/ 5斤装</span>
+                        </div>
+                        <div class="qty-row">
+                            <span class="qty-label">数量</span>
+                            <div class="qty-control">
+                                <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                                <input class="qty-val" type="text" value="1" readonly>
+                                <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                        </div>
+                        <button class="btn-add-cart" onclick="addToCart(this,2)">加入购物车</button>
+                    </div>
+                </div>
+
+                <!-- 商品卡片4 -->
+                <div class="product-card fade-in" data-category="新品">
+                    <div class="product-img-wrap" onclick="openModal(3)">
+                        <img src="图片/jic.webp" alt="赣南脐橙 尊享装">
+                        <div class="product-tag">新品</div>
+                        <div class="img-overlay">
+                            <button class="quick-view-btn">快速查看</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>赣南脐橙 · 尊享礼袋</h3>
+                        <p class="desc">和风纹样礼袋，精选大果，橙黄饱满，自用馈赠两相宜。</p>
+                        <div class="price-row">
+                            <span class="price">¥88.0</span>
+                            <span class="price-old">¥128.0</span>
+                            <span class="price-unit">/ 10斤装</span>
+                        </div>
+                        <div class="qty-row">
+                            <span class="qty-label">数量</span>
+                            <div class="qty-control">
+                                <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                                <input class="qty-val" type="text" value="1" readonly>
+                                <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                        </div>
+                        <button class="btn-add-cart" onclick="addToCart(this,3)">加入购物车</button>
+                    </div>
+                </div>
+            </div>
+            <div class="search-empty" id="searchEmpty">没有找到匹配商品，可以尝试其他关键词或分类。</div>
+        </div>
+
+        <!-- ===== 风物故事区 ===== -->
+        <div class="story-section fade-in" id="story">
+            <h2>赣南橙 · 风物记</h2>
+            <p>赣南山川绵亘，水土温润，客家梯田层叠，盛产甜橙。浮世绘一笔，绘山水风物之美，寄橙香满山之情。木刻版画之肌理，平涂配色之雅致，和风纹样之点缀，皆融于此。橙黄赭石浅青，三色交织，国风与浮世绘共舞，自然光影流转其间。</p>
+        </div>
+
+    </div>
+
+    <!-- ===== 底部纹样边框 ===== -->
+    <div class="wave-border"></div>
+
+    <!-- ===== 页脚 ===== -->
+    <footer id="contact">
+        <div class="footer-deco"></div>
+        <p>赣南脐橙 · 浮世绘风物 · 产地直发</p>
+        <p style="margin-top:8px; opacity:0.6;">© 2024 赣南橙 · 浮世绘风格销售网页</p>
+    </footer>
+
+    <!-- ===== 侧边购物车抽屉 ===== -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>购物车</h3>
+            <button class="cart-close" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-body" id="cartBody">
+            <div class="cart-empty">购物车空空如也，快去挑选佳果吧～</div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display:none;">
+            <div class="cart-total">
+                <span class="label">合计</span>
+                <span class="amount" id="cartTotal">¥0.0</span>
+            </div>
+            <button class="btn-checkout" onclick="checkout()">去结算</button>
+        </div>
+    </div>
+
+    <!-- ===== 结算表单 ===== -->
+    <div class="checkout-overlay" id="checkoutOverlay" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" onclick="closeCheckout(event)">
+        <div class="checkout-box">
+            <button class="checkout-close" type="button" onclick="closeCheckoutDirect()" aria-label="关闭结算">✕</button>
+            <h3 id="checkoutTitle">填写收货信息</h3>
+            <div class="checkout-summary">
+                <span>订单商品：<b id="checkoutCount">0 件</b></span>
+                <strong id="checkoutTotal">¥0.0</strong>
+            </div>
+            <form class="checkout-form" id="checkoutForm">
+                <label>收货人<input id="checkoutName" name="name" required maxlength="20" autocomplete="name" placeholder="请输入姓名"></label>
+                <label>手机号<input id="checkoutPhone" name="phone" required maxlength="11" inputmode="tel" autocomplete="tel" pattern="1[3-9][0-9]{9}" placeholder="请输入11位手机号"></label>
+                <label>收货地址<textarea id="checkoutAddress" name="address" required maxlength="120" autocomplete="street-address" placeholder="省、市、区及详细地址"></textarea></label>
+                <button class="btn-checkout" type="submit">确认下单</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== 商品详情弹窗 ===== -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal-box" id="modalBox">
+            <button class="modal-close" onclick="closeModalDirect()">✕</button>
+            <img class="modal-img" id="modalImg" src="">
+            <div class="modal-content">
+                <h2 id="modalTitle"></h2>
+                <p class="modal-desc" id="modalDesc"></p>
+                <div class="modal-price" id="modalPrice"></div>
+                <div class="qty-row">
+                    <span class="qty-label">数量</span>
+                    <div class="qty-control">
+                        <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                        <input class="qty-val" type="text" value="1" readonly>
+                        <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+                    </div>
+                </div>
+                <button class="btn-add-cart" id="modalAddBtn">加入购物车</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 卖点详情页 ===== -->
+    <div class="feature-detail" id="featureDetail" aria-modal="true" role="dialog" aria-label="卖点详情" aria-hidden="true">
+        <div class="feature-detail-shell">
+            <header class="feature-detail-header">
+                <button class="feature-detail-back" type="button" onclick="closeFeatureDetail()" aria-label="返回首页">←</button>
+                <span class="feature-detail-kicker" id="featureDetailKicker">赣南风物 · 01</span>
+            </header>
+            <div class="feature-detail-body">
+                <div class="feature-detail-copy">
+                    <div class="feature-detail-symbol" id="featureDetailSymbol">橙</div>
+                    <h2 id="featureDetailTitle">果形饱满</h2>
+                    <p class="feature-detail-lead" id="featureDetailLead"></p>
+                    <div class="feature-detail-tabs" aria-label="切换卖点">
+                        <button class="feature-detail-tab active" type="button" onclick="switchFeatureDetail(0)">橙</button>
+                        <button class="feature-detail-tab" type="button" onclick="switchFeatureDetail(1)">甜</button>
+                        <button class="feature-detail-tab" type="button" onclick="switchFeatureDetail(2)">山</button>
+                        <button class="feature-detail-tab" type="button" onclick="switchFeatureDetail(3)">绘</button>
+                    </div>
+                </div>
+                <div class="feature-detail-visual">
+                    <img id="featureDetailImage" src="图片/R-C.jpg" alt="">
+                    <div class="feature-detail-visual-label" id="featureDetailVisualLabel">赣南山海 · 果形</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 回到顶部 ===== -->
+    <button class="back-top" id="backTop" onclick="scrollToTop()">↑</button>
+
+    <!-- ===== Toast 提示 ===== -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ===== 商品数据 =====
+        // ===== 赛博浮世绘开场 =====
+        (function initCyberOpening() {
+            var opening = document.getElementById('cyberOpening');
+            var skip = document.getElementById('openingSkip');
+            var closed = false;
+            var canvas = document.getElementById('openingParticles');
+            var ctx = canvas ? canvas.getContext('2d') : null;
+            var particles = [];
+            var frame = 0;
+
+            function resizeCanvas() {
+                if (!canvas || !ctx) return;
+                var dpr = window.devicePixelRatio || 1;
+                canvas.width = window.innerWidth * dpr;
+                canvas.height = window.innerHeight * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function burstParticles() {
+                if (!ctx) return;
+                var cx = window.innerWidth * 0.5;
+                var cy = window.innerHeight * 0.5;
+                particles = [];
+                for (var i = 0; i < 170; i++) {
+                    var angle = Math.random() * Math.PI * 2;
+                    var speed = 3 + Math.random() * 16;
+                    particles.push({
+                        x: cx,
+                        y: cy,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        life: 1,
+                        decay: 0.012 + Math.random() * 0.018,
+                        size: 1 + Math.random() * 4,
+                        color: i % 3 === 0 ? '#a0522d' : (i % 3 === 1 ? '#1a3b70' : '#d4a048')
+                    });
+                }
+            }
+
+            function drawParticles() {
+                if (!ctx) return;
+                ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+                ctx.globalCompositeOperation = 'lighter';
+                particles.forEach(function(p) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vx *= 0.985;
+                    p.vy *= 0.985;
+                    p.life -= p.decay;
+                    ctx.globalAlpha = Math.max(0, p.life);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(p.x, p.y, p.size * 3.5, p.size);
+                });
+                particles = particles.filter(function(p) { return p.life > 0; });
+                ctx.globalAlpha = 1;
+                ctx.globalCompositeOperation = 'source-over';
+                if (particles.length) frame = requestAnimationFrame(drawParticles);
+            }
+
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            window.setTimeout(function() {
+                burstParticles();
+                drawParticles();
+            }, 1550);
+
+            function closeOpening() {
+                if (closed) return;
+                closed = true;
+                if (frame) cancelAnimationFrame(frame);
+                opening.classList.add('is-leaving');
+                document.body.classList.remove('opening-lock');
+                window.setTimeout(function() {
+                    opening.remove();
+                }, 1200);
+            }
+
+            skip.addEventListener('click', closeOpening);
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') closeOpening();
+            });
+            window.setTimeout(closeOpening, 5200);
+        })();
+
+        var products = [
+            {name:'赣南脐橙 · 精选大果', img:'图片/R-C.jpg', price:39.9, old:58.0, unit:'/ 5斤装', desc:'单果约200g以上，赣南山地滋养，果皮细腻匀净，橙瓣通透多汁，酸甜均衡。浮世绘风格产地直发，新鲜到家。', tag:'精选'},
+            {name:'赣南脐橙 · 特级礼盒', img:'图片/OIP-C.webp', price:68.0, old:98.0, unit:'/ 10斤装', desc:'精选特级果，浮世绘风礼盒包装，馈赠佳品。果形饱满金黄，橙香浓郁，产地直发，品质保证。', tag:'礼盒'},
+            {name:'赣南脐橙 · 家庭实惠装', img:'图片/橙子.webp', price:29.9, old:45.0, unit:'/ 5斤装', desc:'家庭分享装，果形饱满，汁水充盈，适合日常鲜食榨汁。赣南客家梯田沃土栽培，自然成熟。', tag:'热销'},
+            {name:'赣南脐橙 · 尊享礼袋', img:'图片/jic.webp', price:88.0, old:128.0, unit:'/ 10斤装', desc:'和风纹样礼袋，精选大果，橙黄饱满，自用馈赠两相宜。木刻版画肌理包装，浮世绘风物之美。', tag:'新品'}
+        ];
+
+        // ===== 购物车数据 =====
+        var cart = loadCart();
+
+        function loadCart() {
+            try {
+                var saved = JSON.parse(localStorage.getItem('ganNanOrangeCart') || '[]');
+                return Array.isArray(saved) ? saved.filter(function(item) {
+                    return Number.isInteger(item.idx) && item.idx >= 0 && item.idx < products.length && item.qty > 0;
+                }) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveCart() {
+            try {
+                localStorage.setItem('ganNanOrangeCart', JSON.stringify(cart));
+            } catch (e) {}
+        }
+
+        // ===== 数量选择器 =====
+        function changeQty(btn, delta) {
+            var input = btn.parentElement.querySelector('.qty-val');
+            var val = parseInt(input.value) + delta;
+            if (val < 1) val = 1;
+            if (val > 99) val = 99;
+            input.value = val;
+        }
+
+        // ===== Toast 提示 =====
+        function showToast(msg) {
+            var t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(function(){ t.classList.remove('show'); }, 2000);
+        }
+
+        // ===== 飞入购物车动画 =====
+        function flyToCart(imgEl) {
+            var cartBtn = document.querySelector('.cart-btn');
+            var imgRect = imgEl.getBoundingClientRect();
+            var cartRect = cartBtn.getBoundingClientRect();
+
+            var fly = document.createElement('img');
+            fly.src = imgEl.src;
+            fly.className = 'fly-img';
+            fly.style.left = imgRect.left + imgRect.width/2 - 30 + 'px';
+            fly.style.top = imgRect.top + imgRect.height/2 - 30 + 'px';
+            fly.style.width = '60px';
+            fly.style.height = '60px';
+            document.body.appendChild(fly);
+
+            // 触发过渡
+            setTimeout(function(){
+                fly.style.left = cartRect.left + cartRect.width/2 - 15 + 'px';
+                fly.style.top = cartRect.top + cartRect.height/2 - 15 + 'px';
+                fly.style.width = '20px';
+                fly.style.height = '20px';
+                fly.style.opacity = '0.3';
+            }, 10);
+
+            setTimeout(function(){
+                fly.remove();
+                // 购物车徽章弹跳
+                var badge = document.getElementById('cartBadge');
+                badge.classList.add('bump');
+                setTimeout(function(){ badge.classList.remove('bump'); }, 400);
+            }, 800);
+        }
+
+        // ===== 加入购物车 =====
+        function addToCart(btn, idx) {
+            var card = btn.closest('.product-card');
+            var img = card.querySelector('.product-img-wrap img');
+            var qtyInput = card.querySelector('.qty-val');
+            var qty = parseInt(qtyInput.value);
+
+            // 飞入动画
+            flyToCart(img);
+
+            // 查找购物车是否已有该商品
+            var found = false;
+            for (var i = 0; i < cart.length; i++) {
+                if (cart[i].idx === idx) {
+                    cart[i].qty += qty;
+                    if (cart[i].qty > 99) cart[i].qty = 99;
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                cart.push({idx: idx, qty: qty});
+            }
+
+            document.querySelectorAll('.product-card img').forEach(function(img) {
+                if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
+            });
+            sortProductCards();
+            updateCart();
+            showToast('已加入购物车 · ' + products[idx].name);
+        }
+
+        // ===== 更新购物车 UI =====
+        function updateCart() {
+            var body = document.getElementById('cartBody');
+            var footer = document.getElementById('cartFooter');
+            var badge = document.getElementById('cartBadge');
+            var total = 0;
+            var count = 0;
+            saveCart();
+
+            if (cart.length === 0) {
+                body.innerHTML = '<div class="cart-empty">购物车空空如也，快去挑选佳果吧～</div>';
+                footer.style.display = 'none';
+                badge.textContent = '0';
+                return;
+            }
+
+            var html = '';
+            for (var i = 0; i < cart.length; i++) {
+                var p = products[cart[i].idx];
+                var sub = p.price * cart[i].qty;
+                total += sub;
+                count += cart[i].qty;
+                html += '<div class="cart-item">' +
+                    '<img src="' + p.img + '" alt="">' +
+                    '<div class="cart-item-info">' +
+                        '<h4>' + p.name + '</h4>' +
+                        '<span class="item-price">¥' + p.price.toFixed(1) + ' <small>' + p.unit + '</small></span>' +
+                    '</div>' +
+                    '<div class="cart-item-qty">' +
+                        '<button onclick="cartQty(' + i + ',-1)">−</button>' +
+                        '<span>' + cart[i].qty + '</span>' +
+                        '<button onclick="cartQty(' + i + ',1)">+</button>' +
+                    '</div>' +
+                    '<button class="cart-item-remove" onclick="removeItem(' + i + ')">✕</button>' +
+                '</div>';
+            }
+            body.innerHTML = html;
+            footer.style.display = 'block';
+            document.getElementById('cartTotal').textContent = '¥' + total.toFixed(1);
+            badge.textContent = count;
+        }
+
+        // ===== 购物车内数量调整 =====
+        function cartQty(i, delta) {
+            cart[i].qty += delta;
+            if (cart[i].qty < 1) cart.splice(i, 1);
+            if (cart[i] && cart[i].qty > 99) cart[i].qty = 99;
+            updateCart();
+        }
+
+        // ===== 移除购物车项 =====
+        function removeItem(i) {
+            cart.splice(i, 1);
+            updateCart();
+        }
+
+        // ===== 开关购物车 =====
+        function toggleCart() {
+            document.getElementById('cartOverlay').classList.toggle('open');
+            document.getElementById('cartDrawer').classList.toggle('open');
+        }
+
+        // ===== 结算 =====
+        function checkout() {
+            if (cart.length === 0) return;
+            var total = 0;
+            var count = 0;
+            for (var i = 0; i < cart.length; i++) {
+                total += products[cart[i].idx].price * cart[i].qty;
+                count += cart[i].qty;
+            }
+            document.getElementById('checkoutCount').textContent = count + ' 件';
+            document.getElementById('checkoutTotal').textContent = '¥' + total.toFixed(1);
+            document.getElementById('checkoutOverlay').classList.add('open');
+            document.getElementById('checkoutName').focus();
+        }
+
+        function closeCheckout(e) {
+            if (e.target === e.currentTarget) closeCheckoutDirect();
+        }
+
+        function closeCheckoutDirect() {
+            document.getElementById('checkoutOverlay').classList.remove('open');
+        }
+
+        // ===== 商品详情弹窗 =====
+        function openModal(idx) {
+            rememberOverlayFocus(document.activeElement);
+            var p = products[idx];
+            document.getElementById('modalImg').src = p.img;
+            document.getElementById('modalTitle').textContent = p.name;
+            document.getElementById('modalDesc').textContent = p.desc;
+            document.getElementById('modalPrice').innerHTML = '¥' + p.price.toFixed(1) + '<span class="old">¥' + p.old.toFixed(1) + '</span>';
+            document.querySelector('#modalBox .qty-val').value = 1;
+            document.getElementById('modalAddBtn').onclick = function() {
+                var modalQty = document.querySelector('#modalBox .qty-val').value;
+                // 飞入动画
+                var modalImg = document.getElementById('modalImg');
+                flyToCart(modalImg);
+
+                var found = false;
+                for (var i = 0; i < cart.length; i++) {
+                    if (cart[i].idx === idx) {
+                        cart[i].qty += parseInt(modalQty);
+                        if (cart[i].qty > 99) cart[i].qty = 99;
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found) {
+                    cart.push({idx: idx, qty: parseInt(modalQty)});
+                }
+                updateCart();
+                showToast('已加入购物车 · ' + p.name);
+                closeModalDirect();
+            };
+            document.getElementById('modalOverlay').classList.add('open');
+        }
+
+        function closeModal(e) {
+            if (e.target === e.currentTarget) {
+                document.getElementById('modalOverlay').classList.remove('open');
+            }
+        }
+        function closeModalDirect() {
+            var overlay = document.getElementById('modalOverlay');
+            overlay.classList.remove('open');
+            restoreOverlayFocus(overlay);
+        }
+
+        // ===== 商品筛选 =====
+        var activeCategory = 'all';
+        var activeSortMode = 'match';
+        var atlasEngagement = loadAtlasEngagement();
+
+        function loadAtlasEngagement() {
+            try {
+                var saved = JSON.parse(localStorage.getItem('ganNanOrangeEngagement') || '{}');
+                return saved && typeof saved === 'object' ? saved : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveAtlasEngagement(category) {
+            if (!category) return;
+            atlasEngagement[category] = (atlasEngagement[category] || 0) + 1;
+            try {
+                localStorage.setItem('ganNanOrangeEngagement', JSON.stringify(atlasEngagement));
+            } catch (e) {}
+        }
+
+        function getSmartScore(index) {
+            var quality = [98, 96, 94, 95][index] || 90;
+            var value = [92, 88, 98, 86][index] || 90;
+            var engagement = atlasEngagement[products[index].tag] || 0;
+            var novelty = [88, 84, 82, 99][index] || 80;
+            return quality * 0.42 + value * 0.24 + novelty * 0.14 + Math.min(engagement * 12, 20);
+        }
+
+        function sortProductCards() {
+            var grid = document.getElementById('productGrid');
+            if (!grid) return;
+            var cards = Array.prototype.slice.call(grid.querySelectorAll('.product-card'));
+            cards.sort(function(a, b) {
+                var ai = Number(a.querySelector('.btn-add-cart').getAttribute('onclick').match(/\d+/)[0]);
+                var bi = Number(b.querySelector('.btn-add-cart').getAttribute('onclick').match(/\d+/)[0]);
+                if (activeSortMode === 'price') return products[ai].price - products[bi].price;
+                if (activeSortMode === 'new') return [3, 0, 1, 2].indexOf(ai) - [3, 0, 1, 2].indexOf(bi);
+                return getSmartScore(bi) - getSmartScore(ai);
+            });
+            cards.forEach(function(card) { grid.appendChild(card); });
+        }
+
+        function applyProductFilters() {
+            var query = document.getElementById('productSearch').value.trim().toLowerCase();
+            var visibleCount = 0;
+            document.querySelectorAll('.product-card').forEach(function(card, idx) {
+                var p = products[idx];
+                var categoryMatch = activeCategory === 'all' || card.dataset.category === activeCategory;
+                var searchText = (p.name + ' ' + p.desc + ' ' + p.tag).toLowerCase();
+                var searchMatch = !query || searchText.indexOf(query) !== -1;
+                var visible = categoryMatch && searchMatch;
+                card.classList.toggle('hidden', !visible);
+                if (visible) visibleCount++;
+            });
+            document.getElementById('searchEmpty').classList.toggle('show', visibleCount === 0);
+        }
+
+        // ===== 商品标签图谱 =====
+        var currentAtlasProductIndex = 0;
+
+        function openAtlas(filter) {
+            var overlay = document.getElementById('atlasOverlay');
+            rememberOverlayFocus(document.activeElement);
+            overlay.classList.add('open');
+            document.body.classList.add('opening-lock');
+            applyAtlasFilter(filter || 'all');
+        }
+
+        function closeAtlas() {
+            var overlay = document.getElementById('atlasOverlay');
+            overlay.classList.remove('open');
+            document.body.classList.remove('opening-lock');
+            restoreOverlayFocus(overlay);
+        }
+
+        function applyAtlasFilter(filter) {
+            var visibleCount = 0;
+            var metrics = {
+                all: ['赣南产区 / 全部商品', '04', '赣南脐橙', '山地滋养 · 四款甄选', 94, 98, 86, 92, '赣南山地所产脐橙，兼具果形饱满、汁水充盈与稳定风味。', '甜润清香', '日常鲜食'],
+                '精选': ['赣南产区 / 精选系列', '01', '脐橙精选大果', '果径饱满 · 多汁清香', 98, 99, 82, 91, '果径饱满、橙香清透，酸甜比例适中，适合鲜食与日常分享。', '甜润清香', '日常鲜食'],
+                '礼盒': ['赣南产区 / 礼盒系列', '01', '特级礼盒脐橙', '馈赠完整 · 品质统一', 92, 96, 98, 94, '精选果形统一，礼盒视觉完整，兼顾果香与馈赠体验。', '浓郁甘甜', '节庆馈赠'],
+                '热销': ['赣南产区 / 家庭系列', '01', '家庭实惠装脐橙', '性价比高 · 多汁', 96, 97, 79, 96, '果型饱满、汁水充盈，性价比突出，适合全家分享与榨汁。', '清甜多汁', '家庭分享'],
+                '新品': ['赣南产区 / 尊享系列', '01', '尊享礼袋脐橙', '礼遇质感 · 大果甄选', 95, 94, 99, 90, '精选大果搭配和风礼袋，兼具包装质感与自用馈赠场景。', '均衡甘润', '礼遇场景']
+            };
+            var metric = metrics[filter] || metrics.all;
+
+            document.querySelectorAll('.atlas-card').forEach(function(card) {
+                var visible = filter === 'all' || card.dataset.atlasCategory === filter;
+                card.classList.toggle('hidden', !visible);
+                card.classList.toggle('selected', false);
+                if (visible && filter !== 'all') card.classList.add('selected');
+                if (visible) visibleCount++;
+            });
+            var gallery = document.querySelector('.atlas-gallery');
+            gallery.classList.toggle('flow-mode', filter !== 'all');
+            gallery.classList.remove('flow-enter');
+            void gallery.offsetWidth;
+            gallery.classList.add('flow-enter');
+            document.querySelectorAll('.atlas-tag').forEach(function(tag) {
+                tag.classList.toggle('active', tag.dataset.atlasFilter === filter);
+            });
+
+            var filterProductMap = { '精选': 0, '礼盒': 1, '热销': 2, '新品': 3 };
+            if (filter !== 'all') {
+                currentAtlasProductIndex = filterProductMap[filter];
+                var ctaNames = {
+                    '精选': '赣南脐橙 · 精选大果',
+                    '礼盒': '赣南脐橙 · 特级礼盒',
+                    '热销': '赣南脐橙 · 家庭实惠装',
+                    '新品': '赣南脐橙 · 尊享礼袋'
+                };
+                document.getElementById('atlasCtaTitle').textContent = ctaNames[filter];
+                document.getElementById('atlasCtaKicker').textContent = '立即选购 / ' + filter;
+            }
+
+            document.getElementById('atlasMetricLabel').textContent = 'CURRENT VIEW / ' + metric[0];
+            document.getElementById('atlasMetricCount').textContent = metric[1];
+            document.getElementById('atlasReportType').textContent = metric[0];
+            document.getElementById('atlasRootName').textContent = metric[2];
+            document.getElementById('atlasReportDesc').textContent = metric[8];
+            document.getElementById('atlasReportFlavor').textContent = metric[9];
+            document.getElementById('atlasReportScene').textContent = metric[10];
+            var values = [metric[4], metric[5], metric[6], metric[7]];
+            ['atlasLeafA','atlasLeafB','atlasLeafC','atlasLeafD'].forEach(function(id, i) {
+                document.getElementById(id).textContent = values[i];
+                document.getElementById(id + 'Fill').style.width = values[i] + '%';
+            });
+            document.getElementById('atlasReportScore').textContent =
+                Math.round(values.reduce(function(sum, value){ return sum + value; }, 0) / values.length);
+            var report = document.getElementById('organicAttributeTree');
+            report.classList.remove('updating');
+            void report.offsetWidth;
+            report.classList.add('updating');
+
+            activeCategory = filter === 'all' ? 'all' : filter;
+            saveAtlasEngagement(filter === 'all' ? null : filter);
+            applyProductFilters();
+        }
+
+        document.querySelectorAll('.atlas-tag').forEach(function(tag) {
+            tag.addEventListener('click', function() {
+                applyAtlasFilter(tag.dataset.atlasFilter);
+            });
+        });
+
+        function openAtlasProduct(index) {
+            closeAtlas();
+            window.setTimeout(function() {
+                openModal(index);
+            }, 180);
+        }
+
+        function openCurrentAtlasPurchase() {
+            openAtlasProduct(currentAtlasProductIndex);
+        }
+
+        function selectAtlasProduct(index) {
+            var card = document.querySelectorAll('.atlas-card')[index];
+            if (!card) return;
+            currentAtlasProductIndex = index;
+            saveAtlasEngagement(card.dataset.atlasCategory);
+            document.querySelectorAll('.atlas-card').forEach(function(item) {
+                item.classList.remove('selected');
+            });
+            card.classList.add('selected');
+            document.getElementById('atlasCtaTitle').textContent = card.querySelector('h3').textContent;
+            document.getElementById('atlasCtaKicker').textContent = '立即选购 / ' + card.dataset.atlasCategory;
+
+            var metrics = {
+                '精选': ['赣南产区 / 精选系列', '01', '脐橙精选大果', 98, 99, 82, 91, '果径饱满、橙香清透，酸甜比例适中，适合鲜食与日常分享。', '甜润清香', '日常鲜食'],
+                '礼盒': ['赣南产区 / 礼盒系列', '01', '特级礼盒脐橙', 92, 96, 98, 94, '精选果形统一，礼盒视觉完整，兼顾果香与馈赠体验。', '浓郁甘甜', '节庆馈赠'],
+                '热销': ['赣南产区 / 家庭系列', '01', '家庭实惠装脐橙', 96, 97, 79, 96, '果型饱满、汁水充盈，性价比突出，适合全家分享与榨汁。', '清甜多汁', '家庭分享'],
+                '新品': ['赣南产区 / 尊享系列', '01', '尊享礼袋脐橙', 95, 94, 99, 90, '精选大果搭配和风礼袋，兼具包装质感与自用馈赠场景。', '均衡甘润', '礼遇场景']
+            };
+            var metric = metrics[card.dataset.atlasCategory];
+            if (!metric) return;
+
+            document.getElementById('atlasMetricLabel').textContent = 'CURRENT VIEW / ' + metric[0];
+            document.getElementById('atlasMetricCount').textContent = metric[1];
+            document.getElementById('atlasRootName').textContent = metric[2];
+            document.getElementById('atlasLeafA').textContent = metric[3];
+            document.getElementById('atlasLeafB').textContent = metric[4];
+            document.getElementById('atlasLeafC').textContent = metric[5];
+            document.getElementById('atlasLeafD').textContent = metric[6];
+            document.getElementById('atlasReportType').textContent = metric[0];
+            document.getElementById('atlasRootName').textContent = metric[2];
+            document.getElementById('atlasReportDesc').textContent = metric[7];
+            document.getElementById('atlasReportFlavor').textContent = metric[8];
+            document.getElementById('atlasReportScene').textContent = metric[9];
+            document.getElementById('atlasReportScore').textContent = Math.round((metric[3] + metric[4] + metric[5] + metric[6]) / 4);
+            document.getElementById('atlasLeafAFill').style.width = metric[3] + '%';
+            document.getElementById('atlasLeafBFill').style.width = metric[4] + '%';
+            document.getElementById('atlasLeafCFill').style.width = metric[5] + '%';
+            document.getElementById('atlasLeafDFill').style.width = metric[6] + '%';
+
+            var report = document.getElementById('organicAttributeTree');
+            report.classList.remove('updating');
+            void report.offsetWidth;
+            report.classList.add('updating');
+        }
+
+        document.querySelectorAll('.filter-tab').forEach(function(tab) {
+            tab.addEventListener('click', function() {
+                openAtlas(tab.dataset.filter);
+            });
+        });
+
+        document.querySelectorAll('.smart-sort button').forEach(function(button) {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.smart-sort button').forEach(function(item) {
+                    item.classList.remove('active');
+                });
+                button.classList.add('active');
+                activeSortMode = button.dataset.sort;
+                var copy = {
+                    match: '综合果形、风味、用户偏好与场景匹配度排序。',
+                    price: '按优惠后价格升序排列，优先显示高性价比。',
+                    new: '优先展示新品与本季限定，保留经典人气款。'
+                };
+                document.getElementById('smartSelectionCopy').textContent = copy[activeSortMode];
+                sortProductCards();
+                applyProductFilters();
+            });
+        });
+
+        document.getElementById('productSearch').addEventListener('input', applyProductFilters);
+
+        // ===== 滚动渐入动画 (IntersectionObserver) =====
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.fade-in').forEach(function(el) {
+            observer.observe(el);
+        });
+
+        // ===== Banner 视差效果 =====
+        window.addEventListener('scroll', function() {
+            var banner = document.querySelector('.banner');
+            banner.classList.toggle('scrolled', window.scrollY < 600);
+            var topbar = document.querySelector('.topbar');
+            topbar.classList.toggle('scrolled', window.scrollY > 80);
+            var pageHeight = document.documentElement.scrollHeight - window.innerHeight;
+            var progress = pageHeight > 0 ? window.scrollY / pageHeight : 0;
+            topbar.style.setProperty('--scroll-progress', Math.max(0, Math.min(1, progress)).toFixed(3));
+            // 回到顶部按钮
+            var backTop = document.getElementById('backTop');
+            if (window.scrollY > 400) {
+                backTop.classList.add('show');
+            } else {
+                backTop.classList.remove('show');
+            }
+
+            var sections = [
+                {id: 'home', el: document.getElementById('home')},
+                {id: 'products', el: document.getElementById('products')},
+                {id: 'story', el: document.getElementById('story')},
+                {id: 'contact', el: document.getElementById('contact')}
+            ];
+            var current = 'home';
+            for (var i = 0; i < sections.length; i++) {
+                if (sections[i].el && sections[i].el.getBoundingClientRect().top <= 180) current = sections[i].id;
+            }
+            document.querySelectorAll('.topbar nav a').forEach(function(link) {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+            });
+        });
+
+        // ===== 回到顶部 =====
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ===== 卖点详情页 =====
+        var featureDetailData = [
+            {
+                symbol: '橙',
+                title: '果形饱满',
+                lead: '赣南山地赋予脐橙饱满匀称的果形。果皮细腻、果色通透，果肉紧实多汁，每一口都保留山野日照后的清甜与鲜活。',
+                image: '图片/R-C.jpg',
+                label: '赣南山海 · 果形',
+                kicker: '赣南风物 · 01'
+            },
+            {
+                symbol: '甜',
+                title: '酸甜适口',
+                lead: '充足日照与昼夜温差，让甜度在成熟过程中自然凝聚。风味以清甜为骨、微酸为韵，入口爽净，回甘持久。',
+                image: '图片/橙子.webp',
+                label: '日照山野 · 风味',
+                kicker: '赣南风物 · 02'
+            },
+            {
+                symbol: '山',
+                title: '山地天成',
+                lead: '赣南丘陵与红壤沃土交织，形成独特的山地果园。梯田水汽、群山气候与客家耕作，共同塑造脐橙的本地风物。',
+                image: '图片/OIP-C.webp',
+                label: '客家梯田 · 产地',
+                kicker: '赣南风物 · 03'
+            },
+            {
+                symbol: '绘',
+                title: '浮世绘风',
+                lead: '藏青浪纹、赭石日轮与青灰山影，让赣南果香以版画肌理呈现。传统木刻的留白与现代色彩交错，形成独特视觉记忆。',
+                image: '图片/jic.webp',
+                label: '版画纹理 · 视觉',
+                kicker: '赣南风物 · 04'
+            }
+        ];
+        var currentFeatureIndex = 0;
+
+        function openFeatureDetail(index, source) {
+            var detail = document.getElementById('featureDetail');
+            rememberOverlayFocus(source || document.activeElement);
+            var rect = source ? source.getBoundingClientRect() : null;
+            var x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+            var y = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
+            detail.style.setProperty('--reveal-x', x + 'px');
+            detail.style.setProperty('--reveal-y', y + 'px');
+            detail.classList.remove('closing');
+            switchFeatureDetail(index, true);
+            detail.classList.add('open');
+            detail.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('opening-lock');
+            window.setTimeout(function() {
+                var back = detail.querySelector('.feature-detail-back');
+                if (back) back.focus();
+            }, 420);
+        }
+
+        function switchFeatureDetail(index, isOpening) {
+            var data = featureDetailData[index];
+            if (!data) return;
+            currentFeatureIndex = index;
+            var detail = document.getElementById('featureDetail');
+            var copy = detail.querySelector('.feature-detail-copy');
+            var visual = detail.querySelector('.feature-detail-visual');
+            var kicker = detail.querySelector('.feature-detail-kicker');
+            copy.classList.remove('is-entering', 'is-leaving');
+            visual.classList.remove('is-entering');
+            kicker.classList.remove('is-entering');
+
+            document.querySelectorAll('.feature-detail-tab').forEach(function(tab, tabIndex) {
+                tab.classList.toggle('active', tabIndex === index);
+            });
+
+            function enterContent() {
+                document.getElementById('featureDetailSymbol').textContent = data.symbol;
+                document.getElementById('featureDetailTitle').textContent = data.title;
+                document.getElementById('featureDetailLead').textContent = data.lead;
+                document.getElementById('featureDetailImage').src = data.image;
+                document.getElementById('featureDetailImage').alt = data.title;
+                document.getElementById('featureDetailVisualLabel').textContent = data.label;
+                document.getElementById('featureDetailKicker').textContent = data.kicker;
+                void copy.offsetWidth;
+                copy.classList.add('is-entering');
+                visual.classList.add('is-entering');
+                kicker.classList.add('is-entering');
+            }
+
+            if (isOpening) {
+                enterContent();
+            } else {
+                copy.classList.add('is-leaving');
+                visual.classList.remove('is-entering');
+                window.setTimeout(enterContent, 260);
+            }
+        }
+
+        function closeFeatureDetail() {
+            var detail = document.getElementById('featureDetail');
+            detail.classList.remove('open');
+            detail.classList.add('closing');
+            detail.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('opening-lock');
+            window.setTimeout(function() {
+                detail.classList.remove('closing');
+                restoreOverlayFocus(detail);
+            }, 800);
+        }
+
+        // ===== 通用弹层交互核心 =====
+        var overlayFocusOrigin = null;
+
+        function rememberOverlayFocus(source) {
+            overlayFocusOrigin = source || document.activeElement;
+        }
+
+        function restoreOverlayFocus(container) {
+            if (container && container.contains(document.activeElement)) {
+                if (overlayFocusOrigin && typeof overlayFocusOrigin.focus === 'function') {
+                    overlayFocusOrigin.focus();
+                }
+                overlayFocusOrigin = null;
+            }
+        }
+
+        function getFocusableElements(container) {
+            if (!container) return [];
+            return Array.prototype.slice.call(container.querySelectorAll(
+                'button:not([disabled]), [href], input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            )).filter(function(el) {
+                return el.offsetParent !== null || getComputedStyle(el).position === 'fixed';
+            });
+        }
+
+        function trapOverlayFocus(event, container) {
+            if (event.key !== 'Tab') return;
+            var focusable = getFocusableElements(container);
+            if (!focusable.length) return;
+            var first = focusable[0];
+            var last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        }
+
+        // ===== ESC 关闭弹窗/购物车 =====
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeFeatureDetail();
+                closeAtlas();
+                closeModalDirect();
+                closeCheckoutDirect();
+                document.getElementById('cartOverlay').classList.remove('open');
+                document.getElementById('cartDrawer').classList.remove('open');
+                var searchInput = document.getElementById('productSearch');
+                if (document.activeElement === searchInput) {
+                    searchInput.value = '';
+                    applyProductFilters();
+                }
+            } else {
+                if (document.getElementById('featureDetail').classList.contains('open')) {
+                    trapOverlayFocus(e, document.getElementById('featureDetail'));
+                } else if (document.getElementById('atlasOverlay').classList.contains('open')) {
+                    trapOverlayFocus(e, document.getElementById('atlasOverlay'));
+                } else if (document.getElementById('modalOverlay').classList.contains('open')) {
+                    trapOverlayFocus(e, document.getElementById('modalOverlay'));
+                }
+            }
+        });
+
+        document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var name = document.getElementById('checkoutName').value.trim();
+            var phone = document.getElementById('checkoutPhone').value.trim();
+            var address = document.getElementById('checkoutAddress').value.trim();
+            if (!name || !phone || !address) {
+                showToast('请完整填写收货信息');
+                return;
+            }
+            var total = document.getElementById('checkoutTotal').textContent;
+            var orderNo = 'GN' + Date.now().toString().slice(-10);
+            cart = [];
+            updateCart();
+            document.getElementById('checkoutForm').reset();
+            closeCheckoutDirect();
+            document.getElementById('cartOverlay').classList.remove('open');
+            document.getElementById('cartDrawer').classList.remove('open');
+            showToast('下单成功 · ' + orderNo + ' · ' + total);
+        });
+
+        updateCart();
+    </script>
+
+</body>
+</html>
