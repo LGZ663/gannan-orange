@@ -1,0 +1,12 @@
+{
+  "name": "赣南脐橙 · 浮世绘风物",
+  "short_name": "赣南脐橙",
+  "description": "赣南脐橙产地甄选与浮世绘风物体验。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5efe1",
+  "theme_color": "#1a3b70",
+  "orientation": "portrait-primary",
+  "icons": []
+}
